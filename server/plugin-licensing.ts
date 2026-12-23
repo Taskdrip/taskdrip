@@ -1,5 +1,5 @@
 import type { Express } from "express";
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual, hkdfSync } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, createPrivateKey, createPublicKey, randomBytes, sign, timingSafeEqual, hkdfSync } from "node:crypto";
 import { and, desc, eq, inArray, lte, sql } from "drizzle-orm";
 import {
   pluginLicenseEvents,
@@ -36,8 +36,30 @@ function secretKey(purpose: string): Buffer {
   ));
 }
 
+const ED25519_PKCS8_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
+
+function offlineLicensePrivateKey() {
+  const seed = secretKey("offline-license-ed25519");
+  return createPrivateKey({
+    key: Buffer.concat([ED25519_PKCS8_PREFIX, seed]),
+    format: "der",
+    type: "pkcs8",
+  });
+}
+
+export function getOfflineLicensePublicKeyBase64(): string {
+  if (!process.env.SESSION_SECRET) return "";
+  const spki = createPublicKey(offlineLicensePrivateKey()).export({ format: "der", type: "spki" });
+  return spki.subarray(spki.length - 32).toString("base64");
+}
+
+export function normalizeLicenseKey(value: string): string {
+  const trimmed = value.trim();
+  return trimmed.startsWith("TD1.") ? trimmed : trimmed.toUpperCase();
+}
+
 function hashLicenseKey(value: string): string {
-  return createHash("sha256").update(value.trim().toUpperCase()).digest("hex");
+  return createHash("sha256").update(normalizeLicenseKey(value)).digest("hex");
 }
 
 function encryptLicenseKey(value: string): string {
@@ -55,7 +77,20 @@ function decryptLicenseKey(value: string): string {
   return Buffer.concat([decipher.update(Buffer.from(encryptedPart, "base64url")), decipher.final()]).toString("utf8");
 }
 
-function makeLicenseKey(slug: string): string {
+export function makeLicenseKey(slug: string, cadence: PluginLicenseCadence = "lifetime", expiresAt: Date | null = null): string {
+  if (process.env.SESSION_SECRET) {
+    const payload = Buffer.from(
+      JSON.stringify({
+        s: slug,
+        c: cadence,
+        e: expiresAt ? Math.floor(expiresAt.getTime() / 1000) : null,
+        n: randomBytes(6).toString("hex"),
+      }),
+      "utf8",
+    ).toString("base64url");
+    const signature = sign(null, Buffer.from(payload, "utf8"), offlineLicensePrivateKey()).toString("base64url");
+    return `TD1.${payload}.${signature}`;
+  }
   const prefix = slug.toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 8) || "PLUGIN";
   return `TD-${prefix}-${randomBytes(18).toString("hex").toUpperCase()}`;
 }
@@ -173,7 +208,6 @@ export async function activatePluginLicenseForPurchase(purchaseId: string): Prom
   const cadence = pluginLicenseCadenceForPlanId(selectedPlan?.id);
   if (!product || !cadence) return { issued: false };
 
-  const key = makeLicenseKey(project.slug);
   const now = new Date();
   const activeLicenses = await db.select().from(pluginLicenses).where(and(
     eq(pluginLicenses.userId, purchase.userId),
@@ -186,6 +220,7 @@ export async function activatePluginLicenseForPurchase(purchaseId: string): Prom
       license.expiresAt && (!latest || license.expiresAt > latest) ? license.expiresAt : latest, null);
   const startsAt = cadence === "lifetime" ? now : existingExpiry || now;
   const expiresAt = expiryForCadence(startsAt, cadence);
+  const key = makeLicenseKey(project.slug, cadence, expiresAt);
   const licenseIdsToSupersede = activeLicenses
     .filter((license) => cadence === "lifetime" || license.cadence !== "lifetime")
     .map((license) => license.id);
@@ -662,9 +697,9 @@ export function registerPluginLicenseRoutes(
         .where(sql`lower(${users.email}) = ${email}`).limit(1);
       if (!recipient) return res.status(404).json({ message: "No Taskdrip account uses that email. The customer must create an account before a license can be assigned." });
 
-      const key = makeLicenseKey(project.slug);
       const startsAt = new Date();
       const expiresAt = expiryForCadence(startsAt, cadence);
+      const key = makeLicenseKey(project.slug, cadence, expiresAt);
       const license = await db.transaction(async (tx) => {
         const [created] = await tx.insert(pluginLicenses).values({
           userId: recipient.id,
@@ -799,12 +834,12 @@ export function registerPluginLicenseRoutes(
       const slug = String(req.params.slug).slice(0, 80);
       let [project] = await db.select().from(pluginStudioProjects)
         .where(eq(pluginStudioProjects.slug, slug)).limit(1);
-      if (!project && slug === "coursebridge-learnpress-woocommerce") {
+      if (!project && (slug === "coursebridge-learnpress-woocommerce" || slug === "coursebridge-learnpresswoo-connector")) {
         [project] = await db.select().from(pluginStudioProjects)
           .where(eq(pluginStudioProjects.templateKey, "learnpress-woocommerce")).limit(1);
       }
       if (!project) return res.status(404).json({ valid: false, status: "plugin_not_found" });
-      const key = String(req.body?.licenseKey || "").trim().toUpperCase().slice(0, 160);
+      const key = normalizeLicenseKey(String(req.body?.licenseKey || "")).slice(0, 512);
       const installationId = String(req.body?.installationId || "").trim().slice(0, 120);
       if (!key || !/^[A-Za-z0-9_-]{12,120}$/.test(installationId)) {
         return res.status(400).json({ valid: false, status: "invalid_request" });

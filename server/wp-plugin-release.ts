@@ -23,6 +23,7 @@ type ReleaseProject = {
   coreDescription?: string | null;
   seoKeywords?: string | null;
   licenseApiBaseUrl?: string | null;
+  licensePublicKey?: string | null;
   releaseNotes?: string | null;
   features?: string[] | null;
 };
@@ -579,9 +580,11 @@ Review licensing, generated source, WordPress compatibility, security, and the i
     // listed as an installable plugin.
     const sourceMain = stripWordPressPluginHeader(rawSourceMain);
     const apiBase = String(project.licenseApiBaseUrl || "").replace(/\/+$/, "");
+    const publicKey = String(project.licensePublicKey || "").trim();
     const clientClass = `Taskdrip_${project.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_License_Client`;
     const optionPrefix = `taskdrip_${project.slug.replace(/[^a-z0-9_]+/gi, "_")}`;
     const apiBasePhp = phpSingleQuoted(apiBase);
+    const publicKeyPhp = phpSingleQuoted(publicKey);
     const slugPhp = phpSingleQuoted(project.slug);
     const versionPhp = phpSingleQuoted(project.version);
     const licensePageNamePhp = phpSingleQuoted(`${project.name}${standalonePaid ? "" : " Premium"} License`);
@@ -605,6 +608,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       private static $plugin_slug = ${updateSlugPhp};
     private static $version = ${versionPhp};
     private static $api_base = ${apiBasePhp};
+    private static $public_key = ${publicKeyPhp};
     private static $plugin_file = '';
     private static $option_prefix = '${optionPrefix}';
 
@@ -627,10 +631,91 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     }
 
     private static function key_option() { return self::$option_prefix . '_license_key'; }
+    private static function api_base_option() { return self::$option_prefix . '_api_base'; }
     private static function state_transient() { return self::$option_prefix . '_license_state'; }
     private static function state_option() { return self::$option_prefix . '_license_state'; }
     private static function error_transient() { return self::$option_prefix . '_license_error'; }
     private static function update_transient() { return self::$option_prefix . '_update_data'; }
+
+    private static function api_base() {
+      $override = trim( (string) get_option( self::api_base_option(), '' ) );
+      $base = $override !== '' ? $override : self::$api_base;
+      return rtrim( $base, '/' );
+    }
+
+    private static function normalize_key( $key ) {
+      $trimmed = trim( (string) $key );
+      return strpos( $trimmed, 'TD1.' ) === 0 ? $trimmed : strtoupper( $trimmed );
+    }
+
+    private static function b64url_decode( $value ) {
+      $value = strtr( (string) $value, '-_', '+/' );
+      $pad = strlen( $value ) % 4;
+      if ( $pad > 0 ) { $value .= str_repeat( '=', 4 - $pad ); }
+      return base64_decode( $value, true );
+    }
+
+    public static function verify_offline_key( $key ) {
+      $key = self::normalize_key( $key );
+      if ( strpos( $key, 'TD1.' ) !== 0 || ! self::$public_key ) { return false; }
+      $parts = explode( '.', $key );
+      if ( count( $parts ) !== 3 ) { return false; }
+      $payload_b64 = $parts[1];
+      $sig = self::b64url_decode( $parts[2] );
+      $pub = base64_decode( self::$public_key, true );
+      if ( ! is_string( $sig ) || strlen( $sig ) !== 64 || ! is_string( $pub ) || strlen( $pub ) !== 32 ) {
+        return false;
+      }
+      $verified = false;
+      if ( function_exists( 'sodium_crypto_sign_verify_detached' ) ) {
+        try {
+          $verified = sodium_crypto_sign_verify_detached( $sig, $payload_b64, $pub );
+        } catch ( Throwable $e ) {
+          $verified = false;
+        }
+      } elseif ( class_exists( 'ParagonIE_Sodium_Compat' ) ) {
+        try {
+          $verified = ParagonIE_Sodium_Compat::crypto_sign_verify_detached( $sig, $payload_b64, $pub );
+        } catch ( Throwable $e ) {
+          $verified = false;
+        }
+      }
+      if ( ! $verified ) { return false; }
+      $raw_payload = self::b64url_decode( $payload_b64 );
+      $data = is_string( $raw_payload ) ? json_decode( $raw_payload, true ) : null;
+      if ( ! is_array( $data ) ) { return false; }
+      $key_slug = isset( $data['s'] ) ? (string) $data['s'] : '';
+      $allowed_slugs = array( self::$slug );
+      if ( self::$slug === 'coursebridge-learnpresswoo-connector' ) {
+        $allowed_slugs[] = 'coursebridge-learnpress-woocommerce';
+      }
+      if ( ! in_array( $key_slug, $allowed_slugs, true ) ) { return false; }
+      $cadence = isset( $data['c'] ) ? (string) $data['c'] : '';
+      if ( ! in_array( $cadence, array( 'monthly', 'yearly', 'lifetime' ), true ) ) { return false; }
+      $expires_at = null;
+      if ( isset( $data['e'] ) && $data['e'] !== null && $data['e'] !== '' ) {
+        $ts = (int) $data['e'];
+        if ( $ts <= time() ) {
+          return array(
+            'valid' => false,
+            'status' => 'expired',
+            'cadence' => $cadence,
+            'expiresAt' => gmdate( 'c', $ts ),
+          );
+        }
+        $expires_at = gmdate( 'c', $ts );
+      } elseif ( $cadence !== 'lifetime' ) {
+        return false;
+      }
+      return array(
+        'valid' => true,
+        'status' => 'active',
+        'cadence' => $cadence,
+        'expiresAt' => $expires_at,
+        'verifiedOffline' => true,
+      );
+    }
+
     private static function install_id() {
       $id = get_option( self::$option_prefix . '_install_id' );
       if ( ! $id ) {
@@ -638,10 +723,6 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         update_option( self::$option_prefix . '_install_id', $id, false );
       }
       return $id;
-    }
-
-    private static function normalize_key( $key ) {
-      return strtoupper( trim( (string) $key ) );
     }
 
     private static function error_message_for_status( $status, $state = array() ) {
@@ -671,7 +752,8 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     }
 
     private static function request( $action, $key = '' ) {
-      if ( ! self::$api_base || ! function_exists( 'wp_remote_post' ) ) {
+      $api_base = self::api_base();
+      if ( ! $api_base || ! function_exists( 'wp_remote_post' ) ) {
         return new WP_Error( 'taskdrip_license_server', 'The Taskdrip license server URL is not configured.' );
       }
       $payload = array(
@@ -683,7 +765,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       );
       $encoded = function_exists( 'wp_json_encode' ) ? wp_json_encode( $payload ) : json_encode( $payload );
       $response = wp_remote_post(
-        self::$api_base . '/api/plugin-license/' . rawurlencode( self::$slug ) . '/' . rawurlencode( $action ),
+        $api_base . '/api/plugin-license/' . rawurlencode( self::$slug ) . '/' . rawurlencode( $action ),
         array(
           'timeout' => 15,
           'redirection' => 2,
@@ -697,10 +779,13 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       if ( is_wp_error( $response ) ) { return $response; }
       $code = (int) wp_remote_retrieve_response_code( $response );
       $data = json_decode( wp_remote_retrieve_body( $response ), true );
+      if ( $code >= 400 && $code < 500 && is_array( $data ) && array_key_exists( 'valid', $data ) ) {
+        return $data;
+      }
       if ( $code < 200 || $code >= 300 || ! is_array( $data ) || ! array_key_exists( 'valid', $data ) ) {
         return new WP_Error(
           'taskdrip_license_response',
-          sprintf( 'The Taskdrip license server could not validate this request (HTTP %d).', $code )
+          sprintf( 'The Taskdrip license server at %s could not validate this request (HTTP %d).', $api_base, $code )
         );
       }
       return $data;
@@ -776,8 +861,22 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     public static function activate() {
       if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'You are not allowed to manage this license.', 'taskdrip' ) ); }
       check_admin_referer( 'taskdrip_activate_license' );
+      if ( isset( $_POST['taskdrip_api_base'] ) ) {
+        $raw_api = trim( sanitize_text_field( wp_unslash( $_POST['taskdrip_api_base'] ) ) );
+        if ( $raw_api === '' || rtrim( $raw_api, '/' ) === rtrim( self::$api_base, '/' ) ) {
+          delete_option( self::api_base_option() );
+        } elseif ( preg_match( '#^https://[A-Za-z0-9.-]+(?::\d+)?$#', rtrim( $raw_api, '/' ) ) ) {
+          update_option( self::api_base_option(), rtrim( $raw_api, '/' ), false );
+        }
+      }
       $key = isset( $_POST['taskdrip_license_key'] ) ? self::normalize_key( sanitize_text_field( wp_unslash( $_POST['taskdrip_license_key'] ) ) ) : '';
       $state = self::request( 'activate', $key );
+      if ( is_wp_error( $state ) ) {
+        $offline = self::verify_offline_key( $key );
+        if ( is_array( $offline ) ) {
+          $state = $offline;
+        }
+      }
       if ( is_array( $state ) && ! empty( $state['valid'] ) ) {
         update_option( self::key_option(), $key, false );
         self::cache_state( $state, $key );
@@ -878,7 +977,10 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       wp_nonce_field( 'taskdrip_activate_license' );
       echo '<input type="hidden" name="action" value="taskdrip_activate_${project.slug.replace(/[^a-z0-9_]+/gi, "_")}" />';
       echo '<label for="taskdrip-license-key"><strong>' . esc_html__( 'License key', 'taskdrip' ) . '</strong></label><br />';
-      echo '<input id="taskdrip-license-key" class="regular-text" type="password" autocomplete="off" name="taskdrip_license_key" value="' . esc_attr( $key ) . '" required />';
+      echo '<input id="taskdrip-license-key" class="regular-text" type="password" autocomplete="off" name="taskdrip_license_key" value="' . esc_attr( $key ) . '" required /><br /><br />';
+      echo '<label for="taskdrip-api-base"><strong>' . esc_html__( 'Taskdrip license server URL (optional)', 'taskdrip' ) . '</strong></label><br />';
+      echo '<input id="taskdrip-api-base" class="regular-text" type="url" autocomplete="off" name="taskdrip_api_base" value="' . esc_attr( self::api_base() ) . '" placeholder="https://taskdrip.online" />';
+      echo '<p class="description">' . esc_html__( 'Signed TD1 keys can activate even while Taskdrip is offline. For older keys, enter your live Taskdrip HTTPS URL if the default domain is unavailable.', 'taskdrip' ) . '</p>';
       submit_button( $active ? esc_html__( 'Replace / verify key', 'taskdrip' ) : esc_html__( 'Activate license', 'taskdrip' ) );
       echo '</form>';
       if ( $active ) {
@@ -888,8 +990,8 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         submit_button( esc_html__( 'Deactivate this site', 'taskdrip' ), 'secondary' );
         echo '</form>';
       }
-      if ( self::$api_base ) {
-        echo '<p><a href="' . esc_url( self::$api_base . '/my-plugins' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Manage downloads and renewals in Taskdrip', 'taskdrip' ) . '</a></p>';
+      if ( self::api_base() ) {
+        echo '<p><a href="' . esc_url( self::api_base() . '/my-plugins' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Manage downloads and renewals in Taskdrip', 'taskdrip' ) . '</a></p>';
       } else {
         echo '<p class="notice notice-error inline">' . esc_html__( 'This plugin package has no public Taskdrip license server URL. Contact the plugin publisher.', 'taskdrip' ) . '</p>';
       }
@@ -942,7 +1044,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         'slug' => self::$plugin_slug,
         'plugin' => self::$plugin_file,
         'new_version' => sanitize_text_field( $update['version'] ),
-        'url' => self::$api_base . '/my-plugins',
+        'url' => self::api_base() . '/my-plugins',
         'package' => esc_url_raw( $update['package'] ),
       );
       return $transient;
@@ -990,7 +1092,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         'slug' => self::$plugin_slug,
         'version' => ! empty( $update['version'] ) ? sanitize_text_field( $update['version'] ) : self::$version,
         'author' => 'Taskdrip',
-        'homepage' => self::$api_base . '/my-plugins',
+        'homepage' => self::api_base() . '/my-plugins',
         'requires' => '6.2',
         'requires_php' => '7.4',
         'sections' => array(

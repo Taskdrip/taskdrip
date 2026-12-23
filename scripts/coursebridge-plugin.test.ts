@@ -5,13 +5,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { buildCourseBridgePaidEdition, buildCourseBridgeWordPressOrgEdition } from "../server/coursebridge-plugin";
+import { getOfflineLicensePublicKeyBase64, makeLicenseKey } from "../server/plugin-licensing";
 import { buildPluginReleaseFiles, normalizeGeneratedEdition } from "../server/wp-plugin-release";
 import { buildPluginLicensePlans, PLUGIN_LICENSE_PLAN_OPTIONS } from "../shared/plugin-plan-utils";
 
 const project = {
   slug: "coursebridge-learnpresswoo-connector",
   name: "CourseBridge LearnpressWOO Connector",
-  version: "2.4.1",
+  version: "2.4.2",
   author: "Taskdrip",
   shortDescription: "Connect WooCommerce purchases and LearnPress courses.",
   description: "Connect WooCommerce products to LearnPress courses and manage student enrollments.",
@@ -20,7 +21,7 @@ const project = {
     "Search course buyers and WordPress users by email.",
     "Create consent-based email campaigns using Resend or WordPress email.",
   ],
-  releaseNotes: "CourseBridge LearnpressWOO Connector 2.4.1 preserves activated licenses during Taskdrip outages and fixes lifetime license activation.",
+  releaseNotes: "CourseBridge LearnpressWOO Connector 2.4.2 adds Ed25519-signed offline-verifiable license keys and an optional License Server URL override.",
   seoKeywords: "LearnPress WooCommerce, WooCommerce course enrollment, WordPress email marketing",
   licenseApiBaseUrl: "https://taskdrip.online",
 };
@@ -180,7 +181,7 @@ test("Paid CourseBridge release maps products and exposes assigned courses", () 
   assert.match(licenseClient, /error_message_for_status/);
   assert.match(main, /tdlpw_db_schema_version/);
   assert.match(main, /TDLPW_Activator::activate\(\)/);
-  assert.match(readme, /= 2\.4\.1 =/);
+  assert.match(readme, /= 2\.4\.2 =/);
   assert.match(readme, /optional checkout checkbox records marketing consent.*only after successful payment/i);
   assert.match(readme, /Tags:.*learnpress-woocommerce/i);
   assert.match(readme, /== Changelog ==/);
@@ -192,8 +193,8 @@ test("Paid CourseBridge release maps products and exposes assigned courses", () 
   assert.match(Buffer.from(bannerData[1], "base64").toString("utf8"), /Course updates, delivered\./);
 
   const studio = readFileSync(new URL("../server/plugin-studio.ts", import.meta.url), "utf8");
-  assert.match(studio, /version: "2\.4\.1"/);
-  assert.match(studio, /releaseNotes:.*CourseBridge LearnpressWOO Connector 2\.4\.1/s);
+  assert.match(studio, /version: "2\.4\.2"/);
+  assert.match(studio, /releaseNotes:.*CourseBridge LearnpressWOO Connector 2\.4\.2/s);
 });
 
 test("Paid CourseBridge ZIP contains one WordPress plugin entry", () => {
@@ -219,7 +220,7 @@ test("CourseBridge WordPress.org candidate has directory metadata and no commerc
   assert.equal(release.folderSlug, project.slug);
   assert.match(readme, /^=== CourseBridge LearnpressWOO Connector ===/);
   assert.match(readme, /^Tested up to: 7\.1$/m);
-  assert.match(readme, /^Stable tag: 2\.4\.1$/m);
+  assert.match(readme, /^Stable tag: 2\.4\.2$/m);
   assert.match(readme, /^License: GPLv2 or later$/m);
   const shortDescription = readme.match(/^License URI:.*\n\n([^\n]+)$/m)?.[1];
   assert.ok(shortDescription && shortDescription.length <= 150, "directory short description stays within WordPress.org's 150-character limit");
@@ -351,8 +352,18 @@ test("future WordPress.org core builds reject updater hooks, mismatched domains,
 });
 
 test("CourseBridge paid license client activates lifetime and expiring keys and stays active when Taskdrip is offline", () => {
+  const prevSecret = process.env.SESSION_SECRET;
+  process.env.SESSION_SECRET = prevSecret || "test-session-secret-for-coursebridge-ed25519";
+  const publicKey = getOfflineLicensePublicKeyBase64();
+  assert.ok(publicKey.length > 30, "Ed25519 public key is derived");
+  const signedLifetimeKey = makeLicenseKey(project.slug, "lifetime", null);
+  const signedMonthlyKey = makeLicenseKey(project.slug, "monthly", new Date(Date.now() + 30 * 86400 * 1000));
+  const signedExpiredKey = makeLicenseKey(project.slug, "monthly", new Date(Date.now() - 86400 * 1000));
+  const signedWrongSlugKey = makeLicenseKey("other-plugin", "lifetime", null);
+  assert.match(signedLifetimeKey, /^TD1\./);
+
   const paid = buildCourseBridgePaidEdition(project);
-  const release = buildPluginReleaseFiles(project, "paid", paid.files);
+  const release = buildPluginReleaseFiles({ ...project, licensePublicKey: publicKey }, "paid", paid.files);
   const tempDir = mkdtempSync(join(tmpdir(), "coursebridge-license-test-"));
   try {
     // Syntax check every generated PHP file in the paid release.
@@ -404,6 +415,26 @@ function wp_remote_retrieve_body($res) { return $res['body'] ?? ''; }
 require_once ${JSON.stringify(licensePath)};
 $cls = 'Taskdrip_COURSEBRIDGE_LEARNPRESSWOO_CONNECTOR_License_Client';
 
+// 0. Offline Ed25519 verification works for valid signed keys and rejects tampered/expired/wrong-slug keys.
+$offLife = $cls::verify_offline_key(${JSON.stringify(signedLifetimeKey)});
+if (!is_array($offLife) || empty($offLife['valid']) || $offLife['cadence'] !== 'lifetime') {
+  fwrite(STDERR, "Offline signed lifetime key failed verification\\n"); exit(1);
+}
+$offMonth = $cls::verify_offline_key(${JSON.stringify(signedMonthlyKey)});
+if (!is_array($offMonth) || empty($offMonth['valid']) || empty($offMonth['expiresAt'])) {
+  fwrite(STDERR, "Offline signed monthly key failed verification\\n"); exit(1);
+}
+$offExp = $cls::verify_offline_key(${JSON.stringify(signedExpiredKey)});
+if (!is_array($offExp) || !empty($offExp['valid']) || ($offExp['status'] ?? '') !== 'expired') {
+  fwrite(STDERR, "Expired signed key was not rejected\\n"); exit(1);
+}
+if ($cls::verify_offline_key(${JSON.stringify(signedWrongSlugKey)}) !== false) {
+  fwrite(STDERR, "Wrong-slug signed key was not rejected\\n"); exit(1);
+}
+if ($cls::verify_offline_key(${JSON.stringify(signedLifetimeKey.slice(0, -2) + "AA")}) !== false) {
+  fwrite(STDERR, "Tampered signed key was not rejected\\n"); exit(1);
+}
+
 // 1. Lifetime license activates and stays valid even after transient eviction and Taskdrip outage.
 update_option('taskdrip_coursebridge_learnpresswoo_connector_license_key', 'TD-COURSEBR-LIFETIME123');
 $GLOBALS['wp_next_response'] = array(
@@ -452,6 +483,8 @@ echo "OK\\n";
     const out = execFileSync("php", [harnessPath], { encoding: "utf8" });
     assert.equal(out.trim(), "OK");
   } finally {
+    if (prevSecret === undefined) delete process.env.SESSION_SECRET;
+    else process.env.SESSION_SECRET = prevSecret;
     rmSync(tempDir, { recursive: true, force: true });
   }
 });

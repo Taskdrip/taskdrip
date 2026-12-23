@@ -19548,9 +19548,11 @@ Review licensing, generated source, WordPress compatibility, security, and the i
     const [sourceMainPath, rawSourceMain] = mainEntry;
     const sourceMain = stripWordPressPluginHeader(rawSourceMain);
     const apiBase = String(project.licenseApiBaseUrl || "").replace(/\/+$/, "");
+    const publicKey = String(project.licensePublicKey || "").trim();
     const clientClass = `Taskdrip_${project.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_License_Client`;
     const optionPrefix = `taskdrip_${project.slug.replace(/[^a-z0-9_]+/gi, "_")}`;
     const apiBasePhp = phpSingleQuoted(apiBase);
+    const publicKeyPhp = phpSingleQuoted(publicKey);
     const slugPhp = phpSingleQuoted(project.slug);
     const versionPhp = phpSingleQuoted(project.version);
     const licensePageNamePhp = phpSingleQuoted(`${project.name}${standalonePaid ? "" : " Premium"} License`);
@@ -19572,6 +19574,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       private static $plugin_slug = ${updateSlugPhp};
     private static $version = ${versionPhp};
     private static $api_base = ${apiBasePhp};
+    private static $public_key = ${publicKeyPhp};
     private static $plugin_file = '';
     private static $option_prefix = '${optionPrefix}';
 
@@ -19594,10 +19597,91 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     }
 
     private static function key_option() { return self::$option_prefix . '_license_key'; }
+    private static function api_base_option() { return self::$option_prefix . '_api_base'; }
     private static function state_transient() { return self::$option_prefix . '_license_state'; }
     private static function state_option() { return self::$option_prefix . '_license_state'; }
     private static function error_transient() { return self::$option_prefix . '_license_error'; }
     private static function update_transient() { return self::$option_prefix . '_update_data'; }
+
+    private static function api_base() {
+      $override = trim( (string) get_option( self::api_base_option(), '' ) );
+      $base = $override !== '' ? $override : self::$api_base;
+      return rtrim( $base, '/' );
+    }
+
+    private static function normalize_key( $key ) {
+      $trimmed = trim( (string) $key );
+      return strpos( $trimmed, 'TD1.' ) === 0 ? $trimmed : strtoupper( $trimmed );
+    }
+
+    private static function b64url_decode( $value ) {
+      $value = strtr( (string) $value, '-_', '+/' );
+      $pad = strlen( $value ) % 4;
+      if ( $pad > 0 ) { $value .= str_repeat( '=', 4 - $pad ); }
+      return base64_decode( $value, true );
+    }
+
+    public static function verify_offline_key( $key ) {
+      $key = self::normalize_key( $key );
+      if ( strpos( $key, 'TD1.' ) !== 0 || ! self::$public_key ) { return false; }
+      $parts = explode( '.', $key );
+      if ( count( $parts ) !== 3 ) { return false; }
+      $payload_b64 = $parts[1];
+      $sig = self::b64url_decode( $parts[2] );
+      $pub = base64_decode( self::$public_key, true );
+      if ( ! is_string( $sig ) || strlen( $sig ) !== 64 || ! is_string( $pub ) || strlen( $pub ) !== 32 ) {
+        return false;
+      }
+      $verified = false;
+      if ( function_exists( 'sodium_crypto_sign_verify_detached' ) ) {
+        try {
+          $verified = sodium_crypto_sign_verify_detached( $sig, $payload_b64, $pub );
+        } catch ( Throwable $e ) {
+          $verified = false;
+        }
+      } elseif ( class_exists( 'ParagonIE_Sodium_Compat' ) ) {
+        try {
+          $verified = ParagonIE_Sodium_Compat::crypto_sign_verify_detached( $sig, $payload_b64, $pub );
+        } catch ( Throwable $e ) {
+          $verified = false;
+        }
+      }
+      if ( ! $verified ) { return false; }
+      $raw_payload = self::b64url_decode( $payload_b64 );
+      $data = is_string( $raw_payload ) ? json_decode( $raw_payload, true ) : null;
+      if ( ! is_array( $data ) ) { return false; }
+      $key_slug = isset( $data['s'] ) ? (string) $data['s'] : '';
+      $allowed_slugs = array( self::$slug );
+      if ( self::$slug === 'coursebridge-learnpresswoo-connector' ) {
+        $allowed_slugs[] = 'coursebridge-learnpress-woocommerce';
+      }
+      if ( ! in_array( $key_slug, $allowed_slugs, true ) ) { return false; }
+      $cadence = isset( $data['c'] ) ? (string) $data['c'] : '';
+      if ( ! in_array( $cadence, array( 'monthly', 'yearly', 'lifetime' ), true ) ) { return false; }
+      $expires_at = null;
+      if ( isset( $data['e'] ) && $data['e'] !== null && $data['e'] !== '' ) {
+        $ts = (int) $data['e'];
+        if ( $ts <= time() ) {
+          return array(
+            'valid' => false,
+            'status' => 'expired',
+            'cadence' => $cadence,
+            'expiresAt' => gmdate( 'c', $ts ),
+          );
+        }
+        $expires_at = gmdate( 'c', $ts );
+      } elseif ( $cadence !== 'lifetime' ) {
+        return false;
+      }
+      return array(
+        'valid' => true,
+        'status' => 'active',
+        'cadence' => $cadence,
+        'expiresAt' => $expires_at,
+        'verifiedOffline' => true,
+      );
+    }
+
     private static function install_id() {
       $id = get_option( self::$option_prefix . '_install_id' );
       if ( ! $id ) {
@@ -19605,10 +19689,6 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         update_option( self::$option_prefix . '_install_id', $id, false );
       }
       return $id;
-    }
-
-    private static function normalize_key( $key ) {
-      return strtoupper( trim( (string) $key ) );
     }
 
     private static function error_message_for_status( $status, $state = array() ) {
@@ -19638,7 +19718,8 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     }
 
     private static function request( $action, $key = '' ) {
-      if ( ! self::$api_base || ! function_exists( 'wp_remote_post' ) ) {
+      $api_base = self::api_base();
+      if ( ! $api_base || ! function_exists( 'wp_remote_post' ) ) {
         return new WP_Error( 'taskdrip_license_server', 'The Taskdrip license server URL is not configured.' );
       }
       $payload = array(
@@ -19650,7 +19731,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       );
       $encoded = function_exists( 'wp_json_encode' ) ? wp_json_encode( $payload ) : json_encode( $payload );
       $response = wp_remote_post(
-        self::$api_base . '/api/plugin-license/' . rawurlencode( self::$slug ) . '/' . rawurlencode( $action ),
+        $api_base . '/api/plugin-license/' . rawurlencode( self::$slug ) . '/' . rawurlencode( $action ),
         array(
           'timeout' => 15,
           'redirection' => 2,
@@ -19664,10 +19745,13 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       if ( is_wp_error( $response ) ) { return $response; }
       $code = (int) wp_remote_retrieve_response_code( $response );
       $data = json_decode( wp_remote_retrieve_body( $response ), true );
+      if ( $code >= 400 && $code < 500 && is_array( $data ) && array_key_exists( 'valid', $data ) ) {
+        return $data;
+      }
       if ( $code < 200 || $code >= 300 || ! is_array( $data ) || ! array_key_exists( 'valid', $data ) ) {
         return new WP_Error(
           'taskdrip_license_response',
-          sprintf( 'The Taskdrip license server could not validate this request (HTTP %d).', $code )
+          sprintf( 'The Taskdrip license server at %s could not validate this request (HTTP %d).', $api_base, $code )
         );
       }
       return $data;
@@ -19743,8 +19827,22 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     public static function activate() {
       if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'You are not allowed to manage this license.', 'taskdrip' ) ); }
       check_admin_referer( 'taskdrip_activate_license' );
+      if ( isset( $_POST['taskdrip_api_base'] ) ) {
+        $raw_api = trim( sanitize_text_field( wp_unslash( $_POST['taskdrip_api_base'] ) ) );
+        if ( $raw_api === '' || rtrim( $raw_api, '/' ) === rtrim( self::$api_base, '/' ) ) {
+          delete_option( self::api_base_option() );
+        } elseif ( preg_match( '#^https://[A-Za-z0-9.-]+(?::d+)?$#', rtrim( $raw_api, '/' ) ) ) {
+          update_option( self::api_base_option(), rtrim( $raw_api, '/' ), false );
+        }
+      }
       $key = isset( $_POST['taskdrip_license_key'] ) ? self::normalize_key( sanitize_text_field( wp_unslash( $_POST['taskdrip_license_key'] ) ) ) : '';
       $state = self::request( 'activate', $key );
+      if ( is_wp_error( $state ) ) {
+        $offline = self::verify_offline_key( $key );
+        if ( is_array( $offline ) ) {
+          $state = $offline;
+        }
+      }
       if ( is_array( $state ) && ! empty( $state['valid'] ) ) {
         update_option( self::key_option(), $key, false );
         self::cache_state( $state, $key );
@@ -19843,7 +19941,10 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       wp_nonce_field( 'taskdrip_activate_license' );
       echo '<input type="hidden" name="action" value="taskdrip_activate_${project.slug.replace(/[^a-z0-9_]+/gi, "_")}" />';
       echo '<label for="taskdrip-license-key"><strong>' . esc_html__( 'License key', 'taskdrip' ) . '</strong></label><br />';
-      echo '<input id="taskdrip-license-key" class="regular-text" type="password" autocomplete="off" name="taskdrip_license_key" value="' . esc_attr( $key ) . '" required />';
+      echo '<input id="taskdrip-license-key" class="regular-text" type="password" autocomplete="off" name="taskdrip_license_key" value="' . esc_attr( $key ) . '" required /><br /><br />';
+      echo '<label for="taskdrip-api-base"><strong>' . esc_html__( 'Taskdrip license server URL (optional)', 'taskdrip' ) . '</strong></label><br />';
+      echo '<input id="taskdrip-api-base" class="regular-text" type="url" autocomplete="off" name="taskdrip_api_base" value="' . esc_attr( self::api_base() ) . '" placeholder="https://taskdrip.online" />';
+      echo '<p class="description">' . esc_html__( 'Signed TD1 keys can activate even while Taskdrip is offline. For older keys, enter your live Taskdrip HTTPS URL if the default domain is unavailable.', 'taskdrip' ) . '</p>';
       submit_button( $active ? esc_html__( 'Replace / verify key', 'taskdrip' ) : esc_html__( 'Activate license', 'taskdrip' ) );
       echo '</form>';
       if ( $active ) {
@@ -19853,8 +19954,8 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         submit_button( esc_html__( 'Deactivate this site', 'taskdrip' ), 'secondary' );
         echo '</form>';
       }
-      if ( self::$api_base ) {
-        echo '<p><a href="' . esc_url( self::$api_base . '/my-plugins' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Manage downloads and renewals in Taskdrip', 'taskdrip' ) . '</a></p>';
+      if ( self::api_base() ) {
+        echo '<p><a href="' . esc_url( self::api_base() . '/my-plugins' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Manage downloads and renewals in Taskdrip', 'taskdrip' ) . '</a></p>';
       } else {
         echo '<p class="notice notice-error inline">' . esc_html__( 'This plugin package has no public Taskdrip license server URL. Contact the plugin publisher.', 'taskdrip' ) . '</p>';
       }
@@ -19907,7 +20008,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         'slug' => self::$plugin_slug,
         'plugin' => self::$plugin_file,
         'new_version' => sanitize_text_field( $update['version'] ),
-        'url' => self::$api_base . '/my-plugins',
+        'url' => self::api_base() . '/my-plugins',
         'package' => esc_url_raw( $update['package'] ),
       );
       return $transient;
@@ -19955,7 +20056,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
         'slug' => self::$plugin_slug,
         'version' => ! empty( $update['version'] ) ? sanitize_text_field( $update['version'] ) : self::$version,
         'author' => 'Taskdrip',
-        'homepage' => self::$api_base . '/my-plugins',
+        'homepage' => self::api_base() . '/my-plugins',
         'requires' => '6.2',
         'requires_php' => '7.4',
         'sections' => array(
@@ -22689,7 +22790,7 @@ function buildCourseBridgeWordPressOrgEdition(project) {
 // server/plugin-licensing.ts
 init_schema();
 init_db();
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes as randomBytes3, timingSafeEqual, hkdfSync } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, createPrivateKey, createPublicKey, randomBytes as randomBytes3, sign, timingSafeEqual, hkdfSync } from "node:crypto";
 import { and as and10, desc as desc10, eq as eq13, inArray as inArray8, lte as lte2, sql as sql8 } from "drizzle-orm";
 init_email_service();
 
@@ -22759,8 +22860,26 @@ function secretKey(purpose) {
     32
   ));
 }
+var ED25519_PKCS8_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
+function offlineLicensePrivateKey() {
+  const seed = secretKey("offline-license-ed25519");
+  return createPrivateKey({
+    key: Buffer.concat([ED25519_PKCS8_PREFIX, seed]),
+    format: "der",
+    type: "pkcs8"
+  });
+}
+function getOfflineLicensePublicKeyBase64() {
+  if (!process.env.SESSION_SECRET) return "";
+  const spki = createPublicKey(offlineLicensePrivateKey()).export({ format: "der", type: "spki" });
+  return spki.subarray(spki.length - 32).toString("base64");
+}
+function normalizeLicenseKey(value) {
+  const trimmed = value.trim();
+  return trimmed.startsWith("TD1.") ? trimmed : trimmed.toUpperCase();
+}
 function hashLicenseKey(value) {
-  return createHash("sha256").update(value.trim().toUpperCase()).digest("hex");
+  return createHash("sha256").update(normalizeLicenseKey(value)).digest("hex");
 }
 function encryptLicenseKey(value) {
   const iv = randomBytes3(12);
@@ -22775,7 +22894,20 @@ function decryptLicenseKey(value) {
   decipher.setAuthTag(Buffer.from(tagPart, "base64url"));
   return Buffer.concat([decipher.update(Buffer.from(encryptedPart, "base64url")), decipher.final()]).toString("utf8");
 }
-function makeLicenseKey(slug) {
+function makeLicenseKey(slug, cadence = "lifetime", expiresAt = null) {
+  if (process.env.SESSION_SECRET) {
+    const payload = Buffer.from(
+      JSON.stringify({
+        s: slug,
+        c: cadence,
+        e: expiresAt ? Math.floor(expiresAt.getTime() / 1e3) : null,
+        n: randomBytes3(6).toString("hex")
+      }),
+      "utf8"
+    ).toString("base64url");
+    const signature = sign(null, Buffer.from(payload, "utf8"), offlineLicensePrivateKey()).toString("base64url");
+    return `TD1.${payload}.${signature}`;
+  }
   const prefix = slug.toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 8) || "PLUGIN";
   return `TD-${prefix}-${randomBytes3(18).toString("hex").toUpperCase()}`;
 }
@@ -22874,7 +23006,6 @@ async function activatePluginLicenseForPurchase(purchaseId) {
   const selectedPlan = purchase.selectedAddons?.[0];
   const cadence = pluginLicenseCadenceForPlanId(selectedPlan?.id);
   if (!product || !cadence) return { issued: false };
-  const key = makeLicenseKey(project.slug);
   const now = /* @__PURE__ */ new Date();
   const activeLicenses = await db.select().from(pluginLicenses).where(and10(
     eq13(pluginLicenses.userId, purchase.userId),
@@ -22884,6 +23015,7 @@ async function activatePluginLicenseForPurchase(purchaseId) {
   const existingExpiry = activeLicenses.filter((license) => license.cadence !== "lifetime" && license.expiresAt && license.expiresAt > now).reduce((latest, license) => license.expiresAt && (!latest || license.expiresAt > latest) ? license.expiresAt : latest, null);
   const startsAt = cadence === "lifetime" ? now : existingExpiry || now;
   const expiresAt = expiryForCadence(startsAt, cadence);
+  const key = makeLicenseKey(project.slug, cadence, expiresAt);
   const licenseIdsToSupersede = activeLicenses.filter((license) => cadence === "lifetime" || license.cadence !== "lifetime").map((license) => license.id);
   let created;
   try {
@@ -23294,9 +23426,9 @@ function registerPluginLicenseRoutes(app2, options) {
       if (!product) return res.status(409).json({ message: "The plugin's shop product is missing. Repair the listing before issuing a license." });
       const [recipient] = await db.select({ id: users.id, email: users.email }).from(users).where(sql8`lower(${users.email}) = ${email}`).limit(1);
       if (!recipient) return res.status(404).json({ message: "No Taskdrip account uses that email. The customer must create an account before a license can be assigned." });
-      const key = makeLicenseKey(project.slug);
       const startsAt = /* @__PURE__ */ new Date();
       const expiresAt = expiryForCadence(startsAt, cadence);
+      const key = makeLicenseKey(project.slug, cadence, expiresAt);
       const license = await db.transaction(async (tx) => {
         const [created] = await tx.insert(pluginLicenses).values({
           userId: recipient.id,
@@ -23417,11 +23549,11 @@ function registerPluginLicenseRoutes(app2, options) {
     try {
       const slug = String(req.params.slug).slice(0, 80);
       let [project] = await db.select().from(pluginStudioProjects).where(eq13(pluginStudioProjects.slug, slug)).limit(1);
-      if (!project && slug === "coursebridge-learnpress-woocommerce") {
+      if (!project && (slug === "coursebridge-learnpress-woocommerce" || slug === "coursebridge-learnpresswoo-connector")) {
         [project] = await db.select().from(pluginStudioProjects).where(eq13(pluginStudioProjects.templateKey, "learnpress-woocommerce")).limit(1);
       }
       if (!project) return res.status(404).json({ valid: false, status: "plugin_not_found" });
-      const key = String(req.body?.licenseKey || "").trim().toUpperCase().slice(0, 160);
+      const key = normalizeLicenseKey(String(req.body?.licenseKey || "")).slice(0, 512);
       const installationId = String(req.body?.installationId || "").trim().slice(0, 120);
       if (!key || !/^[A-Za-z0-9_-]{12,120}$/.test(installationId)) {
         return res.status(400).json({ valid: false, status: "invalid_request" });
@@ -23645,11 +23777,11 @@ var STARTER = {
   slug: "coursebridge-learnpresswoo-connector",
   templateKey: "learnpress-woocommerce",
   name: "CourseBridge LearnpressWOO Connector",
-  version: "2.4.1",
+  version: "2.4.2",
   author: "Taskdrip",
   shortDescription: "Link WooCommerce purchases to LearnPress courses and manage searchable, time-limited student access.",
   description: "CourseBridge LearnpressWOO Connector links WooCommerce products to LearnPress courses and automatically enrolls account-holding buyers after confirmed payment. Administrators can assign courses to WordPress users, search by name, username, or email, set or edit optional access expiry dates, review purchase and enrollment history, and cancel access.\n\nStudents can open purchased or assigned courses from WooCommerce My Account. Contacts & Campaigns provides a searchable directory of every WordPress account, grouped by recorded WooCommerce product purchases and LearnPress enrollments, with product, course, role, order, and spend filters.\n\nSend consent-based course marketing through Resend or WordPress email using the visual editor or HTML text editor, media-library images, links, personalization tags, unsubscribe links, a delivery test, and per-recipient send logs. Filter by course (including VIP Access or Inner Circle), select one or several opted-in contacts across pages, or select all contacts in that course. Large campaigns are delivered in provider-sized batches. Checkout opt-in is applied after successful payment, and administrators can record an opt-in for a purchaser.",
-  releaseNotes: "CourseBridge LearnpressWOO Connector 2.4.1 preserves previously activated licenses during Taskdrip outages, respects lifetime licenses, and keeps expiring licenses bounded by their server expiry. Marketing sends still include only users with recorded opt-in.",
+  releaseNotes: "CourseBridge LearnpressWOO Connector 2.4.2 adds Ed25519-signed offline-verifiable license keys, an optional License Server URL override in WordPress, persistent activation during Taskdrip outages, and lifetime license support.",
   seoTitle: "CourseBridge LearnpressWOO Connector for LearnPress",
   seoDescription: "Connect WooCommerce product purchases to LearnPress courses, enroll buyers and assigned students, and give students course start links from My Account.",
   seoKeywords: "CourseBridge LearnpressWOO Connector, LearnPress, WooCommerce course enrollment, LearnPress courses, WordPress LMS plugin, course customer management",
@@ -23812,7 +23944,7 @@ async function getProjectFiles(id, edition) {
   if (sourceFiles && Object.keys(sourceFiles).length > 0) {
     const [product] = project.shopProductId ? await db.select({ features: shopProducts.features }).from(shopProducts).where(eq14(shopProducts.id, project.shopProductId)).limit(1) : [];
     const release = buildPluginReleaseFiles(
-      { ...project, features: product?.features || [] },
+      { ...project, licensePublicKey: getOfflineLicensePublicKeyBase64(), features: product?.features || [] },
       packageEdition,
       sourceFiles
     );
