@@ -831,10 +831,18 @@ export function registerPluginLicenseRoutes(
       }
       const siteUrl = cleanSiteUrl(req.body?.siteUrl);
       if (!siteUrl) return res.status(400).json({ valid: false, status: "invalid_site_url" });
-      if ((action === "verify" || action === "check-update") && (!site || site.status !== "active")) {
+      let resolvedSite = site;
+      if (!resolvedSite) {
+        const [siteByUrl] = await db.select().from(pluginLicenseSites).where(and(
+          eq(pluginLicenseSites.licenseId, license.id),
+          eq(pluginLicenseSites.siteUrl, siteUrl),
+        )).limit(1);
+        resolvedSite = siteByUrl;
+      }
+      if ((action === "verify" || action === "check-update") && (!resolvedSite || resolvedSite.status !== "active")) {
         return res.status(200).json({ valid: false, status: "not_activated" });
       }
-      if (action === "activate" && (!site || site.status !== "active")) {
+      if (action === "activate" && (!resolvedSite || resolvedSite.status !== "active")) {
         const activeSites = await db.select({ id: pluginLicenseSites.id }).from(pluginLicenseSites).where(and(
           eq(pluginLicenseSites.licenseId, license.id),
           eq(pluginLicenseSites.status, "active"),
@@ -844,6 +852,7 @@ export function registerPluginLicenseRoutes(
         }
       }
       const values = {
+        installationId,
         siteUrl,
         pluginVersion: String(req.body?.pluginVersion || "").slice(0, 30) || null,
         wordpressVersion: String(req.body?.wordpressVersion || "").slice(0, 30) || null,
@@ -851,10 +860,10 @@ export function registerPluginLicenseRoutes(
         lastSeenAt: now,
         updatedAt: now,
       };
-      if (site) {
-        await db.update(pluginLicenseSites).set(values).where(eq(pluginLicenseSites.id, site.id));
+      if (resolvedSite) {
+        await db.update(pluginLicenseSites).set(values).where(eq(pluginLicenseSites.id, resolvedSite.id));
       } else {
-        await db.insert(pluginLicenseSites).values({ licenseId: license.id, installationId, ...values });
+        await db.insert(pluginLicenseSites).values({ licenseId: license.id, ...values });
       }
       const eventType = action === "activate" ? "activated" : action === "check-update" ? "update_check" : "heartbeat";
       await bumpEvent(project.id, eventType, license.id, installationId, {

@@ -41,6 +41,10 @@ register_activation_hook(__FILE__, array('TDLPW_Activator', 'activate'));
 register_deactivation_hook(__FILE__, array('TDLPW_Activator', 'deactivate'));
 add_action('plugins_loaded', function () {
     load_plugin_textdomain('${project.slug}', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    if (get_option('tdlpw_db_schema_version') !== TDLPW_VERSION) {
+        TDLPW_Activator::activate();
+        update_option('tdlpw_db_schema_version', TDLPW_VERSION, false);
+    }
     (new TDLPW_Core())->run();
     (new TDLPW_Admin())->run();
     (new TDLPW_Consent_Admin())->run();
