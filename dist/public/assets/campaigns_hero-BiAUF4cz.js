@@ -1,0 +1,1 @@
+var e=`/assets/campaigns_hero-JsPWs6J-.png`;export{e as t};

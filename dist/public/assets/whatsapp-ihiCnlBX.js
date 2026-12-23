@@ -1,0 +1,2 @@
+import{T as e}from"./index-CZN_fUXC.js";var t=e.whatsapp.replace(/[^0-9]/g,``);function n(e,n=t){let r=e.filter(Boolean).join(`
+`);return`https://wa.me/${n.replace(/[^0-9]/g,``)}?text=${encodeURIComponent(r)}`}function r(e,t){let r=n(e,t);window.open(r,`_blank`,`noopener,noreferrer`)}function i(e){return[`*Taskdrip — ${e}*`,``]}export{i as n,r as t};

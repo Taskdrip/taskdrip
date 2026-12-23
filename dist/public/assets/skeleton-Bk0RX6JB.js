@@ -1,0 +1,1 @@
+import{cn as e,it as t}from"./index-CZN_fUXC.js";var n=e();function r({className:e,...r}){return n.jsx(`div`,{className:t(`animate-pulse rounded-md bg-muted`,e),...r})}export{r as t};

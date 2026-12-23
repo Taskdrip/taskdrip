@@ -1,0 +1,1 @@
+import{t as e}from"./subDays-Ba3qBaNZ.js";import{n as t}from"./format-mV-BQ954.js";import{t as n}from"./constructNow-Belvi3Pt.js";function r(e,n){let r=t(e),i=t(n);return+r==+i}function i(e){return r(e,n(e))}function a(t){return r(t,e(n(t),1))}export{i as n,a as t};

@@ -1,0 +1,1 @@
+import{on as e}from"./index-CZN_fUXC.js";function t(t){let{data:n}=e({queryKey:[`/api/page-content`,t],queryFn:()=>fetch(`/api/page-content/${t}`).then(e=>e.json()).then(e=>Array.isArray(e)?e:[]),staleTime:6e4}),r=Array.isArray(n)?n:[];return{get:function(e,t,n=``){let i=r.find(n=>n.section===e&&n.key===t);return i&&(i.value||i.defaultValue)||n},blocks:r}}export{t};

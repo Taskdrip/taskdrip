@@ -1,0 +1,1 @@
+import{c as e}from"./en-US-BGDxBos0.js";function t(t){return e(t,Date.now())}export{t};

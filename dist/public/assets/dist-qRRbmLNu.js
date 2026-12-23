@@ -1,0 +1,1 @@
+import{cn as e,hn as t,yn as n}from"./index-CZN_fUXC.js";var r=n(t(),1);e();var i=Object.defineProperty,a=(e,t)=>i(e,`name`,{value:t,configurable:!0}),o={LTR:`ltr`,RTL:`rtl`},s=r.createContext(void 0);function c(e){let t=r.useContext(s);return e||t||o.LTR}a(c,`useDirection`);export{c as t};

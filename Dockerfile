@@ -10,13 +10,12 @@ ENV NPM_CONFIG_OMIT=""
 ENV NODE_ENV=development
 ENV CI=false
 
-# Copy only package.json — intentionally omit package-lock.json so npm
+# Copy package.json and .npmrc — intentionally omit package-lock.json so npm
 # generates a fresh lockfile using the public registry, bypassing any
-# Replit-internal registry URLs (package-firewall.replit.local) that may
-# have been embedded in the lockfile by Replit's npm proxy.
-COPY package.json ./
+# Replit-internal registry URLs that may have been embedded in the lockfile.
+COPY package.json .npmrc ./
 
-RUN npm install --include=dev --no-audit --no-fund
+RUN npm install --include=dev --legacy-peer-deps --no-audit --no-fund
 
 # Fail fast if vite binary is missing after install.
 RUN test -f node_modules/.bin/vite || \
@@ -49,8 +48,9 @@ ENV PORT=5000
 # (which would trigger new dependency resolution and esbuild version conflicts).
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/.npmrc ./.npmrc
 
-RUN npm prune --omit=dev --no-audit
+RUN npm prune --omit=dev --legacy-peer-deps --no-audit
 
 COPY --from=builder /app/dist ./dist
 RUN mkdir -p uploads

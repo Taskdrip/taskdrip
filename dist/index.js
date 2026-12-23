@@ -10486,6 +10486,114 @@ var ADSTERRA_DIRECT_LINK_ARTICLE = {
 
 // server/blog-seed-data.ts
 var DEFAULT_BLOGS = [
+  {
+    title: "The Easiest Online Money Strategy in 2027: A Complete Course Guide",
+    slug: "the-easiest-online-money-strategy-2027-guide",
+    excerpt: "A practical, step-by-step guide to choosing a focused topic, publishing genuinely useful articles and videos, using affiliate links responsibly, and building a realistic 30-day plan.",
+    category: "affiliate-marketing",
+    tags: ["affiliate marketing", "online business", "content strategy", "BreedSkool"],
+    featuredImage: "/images/online-money-strategy-2027.png",
+    metaDescription: "Follow a complete beginner-friendly roadmap to choose a topic, research real questions, publish useful content, disclose affiliate links, evaluate ads, and improve with a 30-day plan.",
+    seoKeywords: "online money strategy 2027, affiliate marketing for beginners, content marketing, AliExpress affiliate, Adsterra referral, BreedSkool course guide",
+    readingTime: 22,
+    viewCount: 0,
+    likesCount: 0,
+    commentsCount: 0,
+    content: `
+<p><strong>Want to build an online project without buying inventory or pretending there is a guaranteed shortcut?</strong> A practical place to start is publishing useful answers for a clearly defined audience. You learn what people need, make a helpful blog or video, and\u2014only when it genuinely fits\u2014connect readers with a product or service they can investigate for themselves.</p>
+<p>This guide expands the 11-lesson BreedSkool course into a working roadmap: choose a topic, validate real questions, publish your first useful pages, evaluate affiliate and advertising options, and improve from feedback. It is educational information, not financial advice. There is no guaranteed traffic, approval, commission, sale, or income.</p>
+<aside class="strategy-disclosure"><p><strong>A note about the referral links in this guide:</strong> The author may receive a referral reward or commission if you register or make an eligible purchase through the Adsterra or AliExpress links below. Using either link is optional and does not guarantee approval, a discount, a sale, or income. Review each provider's current terms, prices, eligibility rules, and privacy information before deciding.</p></aside>
+<p><a href="https://taskdrip.online/breedskool/the-easiest-online-money-strategy-in-2027" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#4f46e5;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;">View the 11-lesson course</a></p>
+
+<nav class="strategy-roadmap" aria-label="Jump to a step in this guide"><p><strong>Your reader-first roadmap</strong> <span>Follow these steps in order, then use the 30-day plan near the end.</span></p><div><a href="#lesson-1">01 \xB7 Pick a focused topic</a><a href="#lesson-2">02 \xB7 Check real questions</a><a href="#lesson-3">03 \xB7 Set up your site</a><a href="#lesson-4">04 \xB7 Research recommendations</a><a href="#lesson-5">05 \xB7 Write useful guides</a><a href="#lesson-6">06 \xB7 Make short videos</a><a href="#lesson-7">07 \xB7 Help people find your work</a><a href="#lesson-8">08\u201309 \xB7 Review ad options</a><a href="#lesson-10">10 \xB7 Measure and improve</a><a href="#lesson-11">11 \xB7 Follow the 30-day plan</a><a href="#online-money-faq">Common questions</a></div></nav>
+
+<h2 id="strategy-overview">How the strategy works\u2014from first question to useful improvement</h2>
+<p>The model is a learning loop, not a quick-money trick: understand a group of people, find a recurring question, publish a genuinely useful answer, make the next step clear, then improve the page using real questions and current information. Affiliate links and advertising may support a project later, but they do not replace trust, original work, or a reader's choice.</p>
+<ol><li><strong>Listen:</strong> identify a specific audience and the decisions they are trying to make.</li><li><strong>Make:</strong> publish clear guides, comparisons, demonstrations, or short videos.</li><li><strong>Help people choose:</strong> explain criteria, trade-offs, and alternatives before presenting a relevant link.</li><li><strong>Learn:</strong> check whether your content answers the question, and update it when evidence changes.</li></ol>
+<p>For example, \u201Cgadgets\u201D is too broad to guide a useful first article. \u201CAffordable desk equipment for students studying in small rooms\u201D suggests a reader, a constraint, and practical questions: What fits? What lasts? What is available locally? What should a buyer check before ordering?</p>
+
+<h2 id="lesson-1">Lesson 1: Choose a subject you can serve consistently</h2>
+<p>A topic can be popular and still be a poor fit if you cannot research it carefully or keep writing about it. Start with the overlap between what you know, what you are willing to learn, and problems people actually have. You do not need to present yourself as an expert; you do need to be honest about your experience and sources.</p>
+<ol><li>Write down three subjects you know, enjoy learning about, or can research responsibly.</li><li>For each, name one kind of reader and a decision or problem they face.</li><li>List the questions you could answer from evidence\u2014not guesses or income claims.</li><li>Choose the subject where you can make the clearest useful contribution over the next month.</li><li>Write a one-sentence audience statement: \u201CI help [specific reader] understand [specific topic] so they can [make a better-informed decision].\u201D</li></ol>
+<p><strong>Quick check:</strong> Can you name ten distinct questions, find trustworthy sources, and explain why a reader would benefit from your answer? If not, narrow or adjust the topic before investing in a site or tools.</p>
+<div class="strategy-checkpoint"><strong>Your first milestone</strong><p>Finish with one audience statement, ten possible questions, and three trusted sources. Keep this short: a clear plan is more useful than an expensive website built around a vague idea.</p></div>
+<div class="strategy-scorecard"><h3>A quick scorecard for choosing a topic</h3><p>Score each idea from 0 (not yet) to 2 (yes, with evidence). This helps you decide what to test first\u2014it does not predict traffic or income.</p><table><thead><tr><th scope="col">Question to ask</th><th scope="col">0\u20132</th></tr></thead><tbody><tr><td>Can I name a specific reader and a recurring problem?</td><td>__/2</td></tr><tr><td>Can I research it accurately and explain what I do not know?</td><td>__/2</td></tr><tr><td>Can I add a useful perspective that existing answers are missing?</td><td>__/2</td></tr><tr><td>Can I keep creating helpful answers without overspending?</td><td>__/2</td></tr><tr><td>Can I support any recommendations with relevant evidence?</td><td>__/2</td></tr></tbody></table><p><strong>How to use it:</strong> A high score makes an idea worth a small research test, not a promise of success. If a topic scores low on reader need or evidence, refine it before building around it.</p></div>
+
+<h2 id="lesson-2">Lesson 2: Validate demand by listening to real questions</h2>
+<figure><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=650&fit=crop&auto=format&q=80" alt="A laptop workspace used for researching and planning online content" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" /><figcaption>Use research to discover unanswered questions\u2014not to copy another publisher's article.</figcaption></figure>
+<p>Search suggestions, community conversations, product questions, reviews, and trend tools are clues about what people are asking. They are not proof that a topic will rank, attract buyers, or generate earnings. Look for repeated questions and a specific gap you can fill\u2014such as clearer local delivery information, beginner-friendly setup steps, or a fair comparison of limitations.</p>
+<ol><li>Collect ten to twenty questions from public search suggestions, forums, comments, and customer reviews. Save the source and date.</li><li>Group similar questions into themes such as choosing, setup, troubleshooting, cost, and alternatives.</li><li>Read existing answers. Note what is missing, confusing, outdated, or unsupported.</li><li>Check that you can answer the question with reliable sources, first-hand evidence where available, or clearly labeled research.</li><li>Confirm that any product or service you might mention is available and relevant to the places your readers live.</li><li>Plan a small cluster: one overview, two comparisons, and several focused how-to answers.</li></ol>
+<p><strong>Success measure for this stage:</strong> a short research document with five well-sourced questions and a reason your page would be more useful. Do not use a trend chart as an earnings forecast.</p>
+
+<h2 id="lesson-3">Lesson 3: Create a reliable publishing home</h2>
+<figure><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&h=675&fit=crop&auto=format&q=78" alt="A calm, organized workspace for building and maintaining a small publishing project" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" /><figcaption>A simple, dependable setup gives your ideas a place to grow; expensive tools are not a prerequisite.</figcaption></figure>
+<p>A hosted blog can keep the first steps simple. A self-hosted WordPress site can offer more design and tool choices, but brings hosting costs, updates, backups, security, and maintenance. Compare the actual cost and responsibilities; you do not need expensive software, a logo package, or a large set of subscriptions to publish a useful first guide.</p>
+<ol><li>Pick a clear name that is easy to say and does not imitate another company or imply an official partnership.</li><li>Choose a hosted or self-hosted platform based on budget, control, and time available for upkeep.</li><li>Set up a readable theme, HTTPS, a unique strong password, and a backup process.</li><li>Write accurate About, Contact, Privacy, and affiliate-disclosure pages; make them easy to find.</li><li>Organize posts into a few understandable categories and link related guides together.</li><li>Preview every key page on a phone. Test navigation, links, forms, images, font size, and loading speed.</li></ol>
+<p>Keep a simple record of recurring costs and renewal dates. If the project cannot yet justify a paid tool, start with free or low-cost options and upgrade only when you can name the specific problem the upgrade solves.</p>
+
+<h2 id="lesson-4">Lesson 4: Research products and use affiliate links responsibly</h2>
+<p>Products are not content ideas by themselves. Begin with the reader's question, then decide whether a product recommendation would genuinely help. For marketplace items, check current seller details, variants, shipping destinations and estimates, return conditions, and product specifications directly on the listing. Prices, stock, and policies change; show when you checked them and avoid claiming personal testing unless you actually did it.</p>
+<figure><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1200&h=650&fit=crop&auto=format&q=80" alt="A customer browsing products in an online shopping context" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" /><figcaption>Compare the details that matter to your intended reader, including delivery and return conditions.</figcaption></figure>
+<div class="strategy-referral-card"><p><strong>Optional: browse marketplace listings</strong></p><p>If AliExpress has options relevant to your reader's question, you can use this referral link to explore them. The author may receive a referral benefit from eligible activity; you do not have to use the link.</p><a class="strategy-referral-link" href="https://s.click.aliexpress.com/e/_c4CInj3p" target="_blank" rel="sponsored nofollow noopener noreferrer">Browse AliExpress listings <span aria-hidden="true">\u2197</span></a><p class="strategy-referral-note">Check seller reputation, product details, shipping, taxes or import costs, delivery estimates, and return terms for your country. A marketplace listing is not a guarantee of quality or suitability, and this article does not claim to have tested items you find there.</p></div>
+<ol><li>Shortlist items that solve the question; do not rank them by commission rate.</li><li>Verify facts using current seller pages and, where possible, independent reliable sources.</li><li>Compare at least one alternative and explain who may prefer each option.</li><li>Read the affiliate program's official application, link, disclosure, and promotion rules.</li><li>Put a plain-language disclosure before or near your first affiliate recommendation.</li><li>Use the official link tools, check destinations, and never create fake clicks, orders, reviews, or referrals.</li></ol>
+<p>A straightforward disclosure could say: <em>\u201CSome links are affiliate links. If you make an eligible purchase or registration through them, I may earn a commission or referral reward. This does not make the product right for everyone\u2014please check the details before deciding.\u201D</em> Follow any additional disclosure rules that apply in your country and on your publishing platform.</p>
+
+<h2 id="lesson-5">Lesson 5: Write product pages that make decisions easier</h2>
+<figure><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&h=675&fit=crop&auto=format&q=78" alt="A writer organizing notes and drafting a thoughtful product guide" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" /><figcaption>Strong recommendations start with careful notes, current sources, and clear limits on what you have personally verified.</figcaption></figure>
+<p>A useful product guide helps readers think, even when they decide not to buy. State the question, give a short answer, explain how you compared options, and separate verified facts from personal opinions. Include drawbacks and alternatives. If you have not used an item, say so and base your analysis on clearly named sources rather than implying a hands-on review.</p>
+<ol><li><strong>Title:</strong> name the decision and audience, not a dramatic promise.</li><li><strong>Opening:</strong> answer the main question and disclose commercial links.</li><li><strong>Method:</strong> explain which criteria matter and how you checked them.</li><li><strong>Comparison:</strong> show verified specifications, price-check date, availability, and unknowns.</li><li><strong>Trade-offs:</strong> explain who each option may suit, who may want an alternative, and why.</li><li><strong>Next step:</strong> use clear link labels, confirm each destination, and invite readers to verify changing details.</li><li><strong>Review:</strong> schedule a date to recheck price, stock, shipping, and policies.</li></ol>
+<p>Do not copy a seller's marketing copy and pass it off as independent reporting. Original explanations, your comparison criteria, and transparent limitations are more valuable than a long list of specifications.</p>
+<div class="strategy-checkpoint"><strong>A simple guide outline</strong><p>Reader's question \u2192 short answer \u2192 how you checked \u2192 comparison \u2192 drawbacks and alternatives \u2192 clearly disclosed next step \u2192 date to review changing facts.</p></div>
+
+<h2 id="lesson-6">Lesson 6: Turn one useful idea into a short video</h2>
+<figure><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&h=675&fit=crop&auto=format&q=78" alt="A creator planning a clear, focused piece of digital content" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" /><figcaption>Keep each video focused on one helpful question and a truthful next step.</figcaption></figure>
+<p>Video can introduce a question and direct interested viewers to a fuller guide. It does not need expensive equipment: clear audio, steady framing, good light, and accurate captions matter more than elaborate editing. Use footage, music, and graphics you have permission to use on the platform where you publish.</p>
+<ol><li>Pick one focused question from your research\u2014not an entire topic.</li><li>Open with a truthful hook that names the problem without promising a result.</li><li>Show one demonstration, comparison, or step that genuinely helps.</li><li>Mention an important limitation or point the viewer should verify.</li><li>Add readable captions and a relevant next step, such as the full guide on your site.</li><li>Save audience questions and use them to choose a follow-up video.</li></ol>
+<p>A simple 30-second outline: <em>\u201CTrying to choose [item]? First check [criterion]. Here is how [option A] differs from [option B]. One limitation to consider is [limitation]. I have a longer checklist linked with this guide.\u201D</em> Adapt the words to your real evidence and platform rules.</p>
+
+<h2 id="lesson-7">Lesson 7: Publish search-friendly articles people can use</h2>
+<p>Search optimization starts with matching the page to a real question. Search engines control ranking and indexing; no phrase, tool, or schedule guarantees visibility. Build an article that is complete, easy to scan, accurate, and worth returning to\u2014not one that repeats a keyword in every paragraph.</p>
+<ol><li>Identify the reader's intent: learn, compare, troubleshoot, or make a decision.</li><li>Use one clear title and descriptive headings that tell readers what each section answers.</li><li>Put the direct answer near the top, then add steps, examples, criteria, limitations, and alternatives.</li><li>Link to trustworthy original sources and related pages on your site using descriptive link text.</li><li>Use original or properly licensed images, descriptive alt text, and compressed image files.</li><li>Check the article on mobile and click every internal and external link before publishing.</li><li>Keep an update note for facts likely to change, and revisit those facts on a sensible schedule.</li></ol>
+<p>When you have a working site, Search Console can help you see whether pages are indexed and which queries show impressions. Treat the data as feedback, not a promise. A page may need clearer answers, better sourcing, or a different focus\u2014not simply more keywords.</p>
+<div class="strategy-checkpoint"><strong>Before you publish</strong><p>Can a reader find the answer quickly, understand your evidence, see your disclosure before a commercial link, use the page on a phone, and tell which details may change? If one answer is no, fix that before adding more keywords.</p></div>
+
+<h2 id="lesson-8">Lesson 8: Understand advertising requirements before applying</h2>
+<p>Advertising is a separate route from affiliate marketing. Networks set their own content, site, traffic, location, payment, and review requirements, and those terms can change. An application can be declined; approval does not guarantee meaningful revenue. Before applying, make sure your site provides original value and that you understand the policies directly from the provider.</p>
+<ol><li>Publish a useful set of original pages and make core navigation work.</li><li>Complete your About, Contact, Privacy, and disclosure information accurately.</li><li>Read the provider's current eligibility and content policies from its official documentation.</li><li>Use accurate ownership and payment details; do not buy prohibited traffic or click your own ads.</li><li>If accepted, place ads so they are clearly ads and do not block the content or confuse readers.</li><li>Check policy messages and the experience on both desktop and mobile.</li></ol>
+
+<h2 id="lesson-9">Lesson 9: Evaluate Adsterra and choose reader-friendly placements</h2>
+<p>Adsterra has its own publisher terms, supported formats, traffic requirements, review process, and payment conditions. Read the current official terms before applying; eligibility and results are not guaranteed. Compare the format with your audience and test cautiously. If an ad causes unwanted redirects, obscures reading, or makes it hard to close, remove it.</p>
+<figure><img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=1200&h=675&fit=crop&auto=format&q=78" alt="A person checking how a website appears on a mobile device" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" /><figcaption>Review the complete reader experience on a phone before you keep any ad placement.</figcaption></figure>
+<div class="strategy-referral-card"><p><strong>Optional: explore Adsterra for publishers</strong></p><p>After reviewing the current eligibility and ad-format policies, you can <a class="strategy-referral-link" href="https://beta.publishers.adsterra.com/referral/Z6Uk6tKDhX" target="_blank" rel="sponsored nofollow noopener noreferrer">visit Adsterra using the author's referral link <span aria-hidden="true">\u2197</span></a>. The author may receive a referral benefit if you register or qualify under the provider's current terms. Registration is optional.</p><p class="strategy-referral-note">Check current publisher policies, ad formats, traffic rules, and payment conditions before signing up. Approval and earnings are not guaranteed.</p></div>
+<ol><li>Check provider requirements and whether your site's content and traffic sources are eligible.</li><li>Understand each ad format and its behavior before enabling it.</li><li>Start with a small, reversible test and review it on a phone as well as a computer.</li><li>Keep close controls, site navigation, and the article itself accessible.</li><li>Remove placements that cause confusing redirects, poor usability, or policy concerns.</li><li>Keep your referral disclosure near the link and do not promise acceptance or earnings.</li></ol>
+
+<h2 id="lesson-10">Lesson 10: Measure what helps readers and improve one thing at a time</h2>
+<figure><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=650&fit=crop&auto=format&q=80" alt="A person reviewing website performance and planning improvements" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin:1.5rem 0;" /><figcaption>Use performance data to find questions and gaps; a metric alone does not explain why readers act.</figcaption></figure>
+<p>Keep the first measurement routine simple. Record what you published, which facts need checking, what readers ask, and one improvement to test next. If you use analytics, respect applicable privacy and consent requirements. Avoid collecting information you do not need.</p>
+<ul><li><strong>Content:</strong> Is the article live, easy to read, and recently checked?</li><li><strong>Discovery:</strong> Is it receiving impressions or useful questions? If not, is the page focused and complete?</li><li><strong>Engagement:</strong> Do readers reach the section they need, or ask for missing details?</li><li><strong>Links:</strong> Are destinations correct, disclosures visible, and promotions within provider rules?</li><li><strong>Next experiment:</strong> What single change might make the answer clearer?</li></ul>
+<p>Change one thing at a time where practical, record when you changed it, and allow enough time to learn. A quiet first month is not proof of failure; it is also not a reason to buy traffic or tools impulsively.</p>
+<div class="strategy-checkpoint"><strong>What progress looks like early on</strong><p>Look for work you can control: useful pages published, sources checked, broken links fixed, reader questions answered, and one measured improvement made. Search visibility, applications, clicks, sales, and income are outcomes\u2014not promises or first-month requirements.</p></div>
+
+<h2 id="lesson-11">Lesson 11: Use this realistic 30-day publishing plan</h2>
+<p>The goal of the first month is to build a repeatable process and publish something genuinely helpful\u2014not to hit an income target. Adjust the pace to your available hours, equipment, and responsibilities.</p>
+<ol><li><strong>Days 1\u20133 \u2014 choose:</strong> write your audience statement, choose one topic, and list ten reader questions.</li><li><strong>Days 4\u20137 \u2014 research:</strong> verify sources, review existing answers, identify gaps, and choose three pages to make first.</li><li><strong>Days 8\u201310 \u2014 prepare:</strong> set up a basic site, add accurate About, Contact, Privacy, and disclosure pages, and test it on mobile.</li><li><strong>Days 11\u201316 \u2014 publish:</strong> write one comprehensive starter guide with clear steps, cited sources, and helpful images.</li><li><strong>Days 17\u201320 \u2014 compare:</strong> publish one balanced product comparison only if it answers a real reader question; check affiliate rules and disclose any links.</li><li><strong>Days 21\u201324 \u2014 explain:</strong> create a few original short videos from distinct questions in your research; note comments and follow-ups.</li><li><strong>Days 25\u201327 \u2014 review:</strong> check links, spelling, mobile layout, source dates, and the clarity of your disclosures.</li><li><strong>Days 28\u201330 \u2014 improve:</strong> review available search and reader feedback, improve one page, and plan the next four answers.</li></ol>
+<div class="strategy-checkpoint"><strong>End-of-month check-in</strong><p>What did readers ask? Which page was most useful? What facts need another check? Which activity took longer than expected? Use those answers to set a sustainable schedule for the next month. If you have little traffic data yet, review the quality of your work and the feedback you do have rather than buying visits or expecting immediate income.</p></div>
+
+<h2 id="common-mistakes">Common mistakes that slow beginners down</h2>
+<ul><li><strong>Starting too broad:</strong> narrow to one audience and one question you can answer well.</li><li><strong>Publishing thin pages:</strong> add decision criteria, examples, limitations, sources, and useful next steps.</li><li><strong>Recommending only high-commission products:</strong> relevance and trust come first; skip products that do not help.</li><li><strong>Making unsupported claims:</strong> verify facts, label uncertainty, and never promise an outcome you cannot control.</li><li><strong>Applying to networks before understanding the rules:</strong> read current terms and prepare your site first.</li><li><strong>Adding too many ads or links:</strong> protect readability and make the commercial relationship clear.</li><li><strong>Changing everything after a few days:</strong> keep a record and make measured improvements based on evidence.</li></ul>
+
+<h2 id="online-money-faq">Frequently asked questions</h2>
+<h3>Does this strategy guarantee that I will make money?</h3><p>No. Audience response, search visibility, product availability, affiliate conversion, advertising approval, and income depend on many factors. Treat this as a publishing and learning process, not a guaranteed income plan.</p>
+<h3>Do I need to buy products or already have an audience?</h3><p>No existing audience or inventory is required to begin researching and publishing. Do not spend money you cannot afford to lose. If you have not personally used a product, be transparent and do not describe your research as a hands-on test.</p>
+<h3>Can I start with a free blog?</h3><p>Yes. A hosted option can help you practise with less setup. A self-hosted site offers more control but requires maintenance, security, backups, and a budget for hosting.</p>
+<h3>Are affiliate programs and ad networks open to every publisher?</h3><p>No. Providers set requirements that may depend on country, site content, traffic sources, audience, and payment setup. Check their current official terms before applying.</p>
+<h3>Why are referral links included?</h3><p>The author may receive a referral reward or commission if you register or make an eligible purchase through the Adsterra or AliExpress links. You are not required to use them. Review the provider's current terms and choose based on your own needs.</p>
+
+<h2>Your next step</h2>
+<p>Start with one audience statement and five real questions. Research them, publish the clearest answer you can, disclose any commercial relationship, and improve the page when you learn more. Consistency and reader trust take time; no platform, product, or link can do that work for you.</p>
+<p><a href="https://taskdrip.online/breedskool/the-easiest-online-money-strategy-in-2027" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#4f46e5;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;">Explore the 11-lesson BreedSkool course</a></p>
+`
+  },
   // ── 1 ──────────────────────────────────────────────────────────────────────
   {
     title: "How Web3 Campaign Payments Are Revolutionising the Influencer Industry",
@@ -12093,8 +12201,12 @@ async function setAppSetting(key, value) {
   await db.insert(appSettings).values({ key, value, updatedAt: /* @__PURE__ */ new Date() }).onConflictDoUpdate({ target: appSettings.key, set: { value, updatedAt: /* @__PURE__ */ new Date() } });
 }
 async function seedDefaultBlogs(authorId) {
-  const existing = await db.select({ slug: blogPosts.slug }).from(blogPosts);
-  const existingSlugs = new Set(existing.map((b) => b.slug));
+  const existing = await db.select({
+    slug: blogPosts.slug,
+    createdAt: blogPosts.createdAt,
+    updatedAt: blogPosts.updatedAt
+  }).from(blogPosts);
+  const existingBySlug = new Map(existing.map((post) => [post.slug, post]));
   let inserted = 0;
   let skipped = 0;
   const now = /* @__PURE__ */ new Date();
@@ -12117,18 +12229,22 @@ async function seedDefaultBlogs(authorId) {
         seoKeywords: b.seoKeywords,
         readingTime: b.readingTime
       };
-      if (existingSlugs.has(b.slug)) {
-        await db.update(blogPosts).set({
-          title: b.title,
-          content: b.content,
-          excerpt: b.excerpt,
-          featuredImage: b.featuredImage,
-          category: b.category,
-          tags: b.tags,
-          metaDescription: b.metaDescription,
-          seoKeywords: b.seoKeywords,
-          readingTime: b.readingTime
-        }).where(eq7(blogPosts.slug, b.slug));
+      const existingPost = existingBySlug.get(b.slug);
+      if (existingPost) {
+        const wasEditedInAdmin = existingPost.createdAt && existingPost.updatedAt && new Date(existingPost.updatedAt).getTime() > new Date(existingPost.createdAt).getTime();
+        if (!wasEditedInAdmin) {
+          await db.update(blogPosts).set({
+            title: b.title,
+            content: b.content,
+            excerpt: b.excerpt,
+            featuredImage: b.featuredImage,
+            category: b.category,
+            tags: b.tags,
+            metaDescription: b.metaDescription,
+            seoKeywords: b.seoKeywords,
+            readingTime: b.readingTime
+          }).where(eq7(blogPosts.slug, b.slug));
+        }
         skipped++;
       } else {
         await db.insert(blogPosts).values({ ...values, publishedAt: now });
@@ -19479,6 +19595,8 @@ if ( ! class_exists( '${clientClass}', false ) ) {
 
     private static function key_option() { return self::$option_prefix . '_license_key'; }
     private static function state_transient() { return self::$option_prefix . '_license_state'; }
+    private static function state_option() { return self::$option_prefix . '_license_state'; }
+    private static function error_transient() { return self::$option_prefix . '_license_error'; }
     private static function update_transient() { return self::$option_prefix . '_update_data'; }
     private static function install_id() {
       $id = get_option( self::$option_prefix . '_install_id' );
@@ -19489,64 +19607,161 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       return $id;
     }
 
+    private static function normalize_key( $key ) {
+      return strtoupper( trim( (string) $key ) );
+    }
+
+    private static function error_message_for_status( $status, $state = array() ) {
+      switch ( (string) $status ) {
+        case 'invalid_key':
+          return 'That license key was not recognized for this plugin. Double-check the key in Taskdrip and try again.';
+        case 'expired':
+          return 'This license key has expired. Renew it in Taskdrip before activating.';
+        case 'revoked':
+          return 'This license key has been revoked. Contact Taskdrip support or issue a new key.';
+        case 'superseded':
+          return 'This license key was replaced by a newer license on your Taskdrip account.';
+        case 'activation_limit':
+          $max = ! empty( $state['maxActivations'] ) ? (int) $state['maxActivations'] : 0;
+          return $max > 0
+            ? sprintf( 'This license has reached its maximum of %d active sites. Deactivate an unused site first.', $max )
+            : 'This license has reached its active site limit. Deactivate an unused site first.';
+        case 'invalid_site_url':
+          return 'WordPress reported an invalid site URL for license activation.';
+        case 'plugin_not_found':
+          return 'This plugin slug is not registered on the configured Taskdrip license server.';
+        case 'invalid_request':
+          return 'The license activation request was incomplete. Verify the key and try again.';
+        default:
+          return 'The key could not be activated. Check the key, expiry, and activation limit.';
+      }
+    }
+
     private static function request( $action, $key = '' ) {
       if ( ! self::$api_base || ! function_exists( 'wp_remote_post' ) ) {
         return new WP_Error( 'taskdrip_license_server', 'The Taskdrip license server URL is not configured.' );
       }
+      $payload = array(
+        'licenseKey' => self::normalize_key( $key ? $key : get_option( self::key_option(), '' ) ),
+        'installationId' => self::install_id(),
+        'siteUrl' => home_url(),
+        'pluginVersion' => self::$version,
+        'wordpressVersion' => get_bloginfo( 'version' ),
+      );
+      $encoded = function_exists( 'wp_json_encode' ) ? wp_json_encode( $payload ) : json_encode( $payload );
       $response = wp_remote_post(
         self::$api_base . '/api/plugin-license/' . rawurlencode( self::$slug ) . '/' . rawurlencode( $action ),
         array(
-          'timeout' => 12,
+          'timeout' => 15,
           'redirection' => 2,
-          'headers' => array( 'Accept' => 'application/json' ),
-          'body' => array(
-            'licenseKey' => $key ? $key : get_option( self::key_option(), '' ),
-            'installationId' => self::install_id(),
-            'siteUrl' => home_url(),
-            'pluginVersion' => self::$version,
-            'wordpressVersion' => get_bloginfo( 'version' ),
+          'headers' => array(
+            'Accept' => 'application/json',
+            'Content-Type' => 'application/json; charset=utf-8',
           ),
+          'body' => $encoded,
         )
       );
       if ( is_wp_error( $response ) ) { return $response; }
       $code = (int) wp_remote_retrieve_response_code( $response );
       $data = json_decode( wp_remote_retrieve_body( $response ), true );
-      if ( $code < 200 || $code >= 300 || ! is_array( $data ) ) {
-        return new WP_Error( 'taskdrip_license_response', 'The Taskdrip license server could not validate this request.' );
+      if ( $code < 200 || $code >= 300 || ! is_array( $data ) || ! array_key_exists( 'valid', $data ) ) {
+        return new WP_Error(
+          'taskdrip_license_response',
+          sprintf( 'The Taskdrip license server could not validate this request (HTTP %d).', $code )
+        );
       }
       return $data;
     }
 
-    private static function cache_state( $state ) {
-      if ( is_array( $state ) ) {
-        set_transient( self::state_transient(), $state, 12 * HOUR_IN_SECONDS );
+    private static function cache_state( $state, $key = '' ) {
+      if ( ! is_array( $state ) || ! array_key_exists( 'valid', $state ) ) { return; }
+      $key = self::normalize_key( $key ? $key : get_option( self::key_option(), '' ) );
+      if ( ! $key ) { return; }
+      $state['licenseKeyHash'] = hash( 'sha256', $key );
+      $state['lastVerifiedAt'] = time();
+      // Keep the last confirmed server decision in wp_options so an already
+      // activated site stays active even if the Taskdrip web app is offline.
+      // Time-limited licenses still enforce their server expiry timestamp.
+      update_option( self::state_option(), $state, false );
+      set_transient( self::state_transient(), $state, 12 * HOUR_IN_SECONDS );
+    }
+
+    private static function cached_state() {
+      $key = self::normalize_key( get_option( self::key_option(), '' ) );
+      if ( ! $key ) { return false; }
+      $key_hash = hash( 'sha256', $key );
+      $state = get_option( self::state_option(), false );
+      if ( ! is_array( $state ) ) {
+        $state = get_transient( self::state_transient() );
+        // Migrate a still-live state transient saved by earlier CourseBridge
+        // releases so the update does not interrupt an already active site.
+        if ( is_array( $state ) && array_key_exists( 'valid', $state ) ) {
+          $state['licenseKeyHash'] = $key_hash;
+          $state['lastVerifiedAt'] = time();
+          update_option( self::state_option(), $state, false );
+        }
       }
+      if (
+        ! is_array( $state ) ||
+        empty( $state['licenseKeyHash'] ) ||
+        ! hash_equals( $key_hash, (string) $state['licenseKeyHash'] )
+      ) {
+        return false;
+      }
+      return $state;
     }
 
     public static function is_licensed() {
-      $state = get_transient( self::state_transient() );
-      return is_array( $state )
-        && ! empty( $state['valid'] )
-        && ! empty( $state['expiresAt'] )
-        && strtotime( $state['expiresAt'] ) > time();
+      $state = self::cached_state();
+      if ( ! is_array( $state ) || empty( $state['valid'] ) ) { return false; }
+      if ( empty( $state['expiresAt'] ) ) {
+        return isset( $state['cadence'] ) && $state['cadence'] === 'lifetime';
+      }
+      $expires_at = strtotime( (string) $state['expiresAt'] );
+      return $expires_at !== false && $expires_at > time();
     }
 
     public static function refresh() {
-      $key = get_option( self::key_option(), '' );
+      $key = self::normalize_key( get_option( self::key_option(), '' ) );
       if ( ! $key ) { return false; }
       $state = self::request( 'verify', $key );
-      if ( is_array( $state ) ) { self::cache_state( $state ); }
-      return is_array( $state ) && ! empty( $state['valid'] );
+      if ( ! is_array( $state ) ) {
+        // Keep the existing persisted license state when Taskdrip is offline or unreachable.
+        return self::is_licensed();
+      }
+      if ( ! empty( $state['valid'] ) ) {
+        self::cache_state( $state, $key );
+        return true;
+      }
+      $status = isset( $state['status'] ) ? (string) $state['status'] : '';
+      if ( in_array( $status, array( 'expired', 'revoked', 'superseded', 'invalid_key', 'deactivated', 'not_activated' ), true ) ) {
+        self::cache_state( $state, $key );
+      }
+      return false;
     }
 
     public static function activate() {
       if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'You are not allowed to manage this license.', 'taskdrip' ) ); }
       check_admin_referer( 'taskdrip_activate_license' );
-      $key = isset( $_POST['taskdrip_license_key'] ) ? sanitize_text_field( wp_unslash( $_POST['taskdrip_license_key'] ) ) : '';
-      update_option( self::key_option(), $key, false );
+      $key = isset( $_POST['taskdrip_license_key'] ) ? self::normalize_key( sanitize_text_field( wp_unslash( $_POST['taskdrip_license_key'] ) ) ) : '';
       $state = self::request( 'activate', $key );
-      if ( is_array( $state ) ) { self::cache_state( $state ); }
-      wp_safe_redirect( add_query_arg( 'taskdrip_license', is_array( $state ) && ! empty( $state['valid'] ) ? 'active' : 'error', self::settings_url() ) );
+      if ( is_array( $state ) && ! empty( $state['valid'] ) ) {
+        update_option( self::key_option(), $key, false );
+        self::cache_state( $state, $key );
+        delete_transient( self::error_transient() );
+        wp_safe_redirect( add_query_arg( 'taskdrip_license', 'active', self::settings_url() ) );
+        exit;
+      }
+      if ( is_wp_error( $state ) ) {
+        set_transient( self::error_transient(), $state->get_error_message(), 5 * MINUTE_IN_SECONDS );
+      } elseif ( is_array( $state ) ) {
+        set_transient( self::error_transient(), self::error_message_for_status( $state['status'] ?? '', $state ), 5 * MINUTE_IN_SECONDS );
+      }
+      if ( ! self::is_licensed() ) {
+        update_option( self::key_option(), $key, false );
+        if ( is_array( $state ) ) { self::cache_state( $state, $key ); }
+      }
+      wp_safe_redirect( add_query_arg( 'taskdrip_license', 'error', self::settings_url() ) );
       exit;
     }
 
@@ -19555,6 +19770,9 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       check_admin_referer( 'taskdrip_deactivate_license' );
       self::request( 'deactivate' );
       delete_transient( self::state_transient() );
+      delete_transient( self::error_transient() );
+      delete_transient( self::update_transient() );
+      delete_option( self::state_option() );
       delete_option( self::key_option() );
       wp_safe_redirect( add_query_arg( 'taskdrip_license', 'deactivated', self::settings_url() ) );
       exit;
@@ -19602,16 +19820,24 @@ if ( ! class_exists( '${clientClass}', false ) ) {
 
     public static function render_page() {
       if ( ! current_user_can( 'manage_options' ) ) { return; }
-      $state = get_transient( self::state_transient() );
+      $state = self::cached_state();
       $key = get_option( self::key_option(), '' );
       $active = self::is_licensed();
       $notice = isset( $_GET['taskdrip_license'] ) ? sanitize_key( wp_unslash( $_GET['taskdrip_license'] ) ) : '';
+      $error_detail = get_transient( self::error_transient() );
       echo '<div class="wrap"><h1>' . esc_html( ${licensePageNamePhp} ) . '</h1>';
       if ( $notice === 'active' ) { echo '<div class="notice notice-success"><p>' . esc_html__( 'License activated.', 'taskdrip' ) . '</p></div>'; }
-      if ( $notice === 'error' ) { echo '<div class="notice notice-error"><p>' . esc_html__( 'The key could not be activated. Check the key, expiry, and activation limit.', 'taskdrip' ) . '</p></div>'; }
+      if ( $notice === 'error' ) {
+        $error_text = is_string( $error_detail ) && $error_detail !== ''
+          ? $error_detail
+          : __( 'The key could not be activated. Check the key, expiry, and activation limit.', 'taskdrip' );
+        echo '<div class="notice notice-error"><p>' . esc_html( $error_text ) . '</p></div>';
+      }
       if ( $notice === 'deactivated' ) { echo '<div class="notice notice-info"><p>' . esc_html__( 'This site has been deactivated.', 'taskdrip' ) . '</p></div>'; }
       echo '<p>' . ( $active
-        ? esc_html__( 'Premium access is active until ', 'taskdrip' ) . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $state['expiresAt'] ) ) ) . '.'
+        ? ( ! empty( $state['expiresAt'] )
+          ? esc_html__( 'Premium access is active until ', 'taskdrip' ) . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $state['expiresAt'] ) ) ) . '.'
+          : esc_html__( 'Your lifetime license is active.', 'taskdrip' ) )
         : esc_html__( ${phpSingleQuoted(standalonePaid ? "Enter a valid Taskdrip key to activate this plugin and enable its features and updates." : "Enter a valid Taskdrip key to unlock premium features and updates. Expired or missing keys keep the premium add-on locked.")}, 'taskdrip' ) ) . '</p>';
       echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
       wp_nonce_field( 'taskdrip_activate_license' );
@@ -19747,8 +19973,9 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     }
 
     public static function on_deactivate() {
-      self::request( 'deactivate' );
-      delete_transient( self::state_transient() );
+      // Preserve the activated license across plugin updates and temporary
+      // deactivation/reactivation; only the explicit "Deactivate this site"
+      // action releases the license seat and clears local activation state.
       delete_transient( self::update_transient() );
       wp_clear_scheduled_hook( 'taskdrip_license_check_${project.slug.replace(/[^a-z0-9_]+/gi, "_")}' );
     }
@@ -21630,6 +21857,10 @@ register_activation_hook(__FILE__, array('TDLPW_Activator', 'activate'));
 register_deactivation_hook(__FILE__, array('TDLPW_Activator', 'deactivate'));
 add_action('plugins_loaded', function () {
     load_plugin_textdomain('${project.slug}', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    if (get_option('tdlpw_db_schema_version') !== TDLPW_VERSION) {
+        TDLPW_Activator::activate();
+        update_option('tdlpw_db_schema_version', TDLPW_VERSION, false);
+    }
     (new TDLPW_Core())->run();
     (new TDLPW_Admin())->run();
     (new TDLPW_Consent_Admin())->run();
@@ -23217,10 +23448,18 @@ function registerPluginLicenseRoutes(app2, options) {
       }
       const siteUrl = cleanSiteUrl(req.body?.siteUrl);
       if (!siteUrl) return res.status(400).json({ valid: false, status: "invalid_site_url" });
-      if ((action === "verify" || action === "check-update") && (!site || site.status !== "active")) {
+      let resolvedSite = site;
+      if (!resolvedSite) {
+        const [siteByUrl] = await db.select().from(pluginLicenseSites).where(and10(
+          eq13(pluginLicenseSites.licenseId, license.id),
+          eq13(pluginLicenseSites.siteUrl, siteUrl)
+        )).limit(1);
+        resolvedSite = siteByUrl;
+      }
+      if ((action === "verify" || action === "check-update") && (!resolvedSite || resolvedSite.status !== "active")) {
         return res.status(200).json({ valid: false, status: "not_activated" });
       }
-      if (action === "activate" && (!site || site.status !== "active")) {
+      if (action === "activate" && (!resolvedSite || resolvedSite.status !== "active")) {
         const activeSites = await db.select({ id: pluginLicenseSites.id }).from(pluginLicenseSites).where(and10(
           eq13(pluginLicenseSites.licenseId, license.id),
           eq13(pluginLicenseSites.status, "active")
@@ -23230,6 +23469,7 @@ function registerPluginLicenseRoutes(app2, options) {
         }
       }
       const values = {
+        installationId,
         siteUrl,
         pluginVersion: String(req.body?.pluginVersion || "").slice(0, 30) || null,
         wordpressVersion: String(req.body?.wordpressVersion || "").slice(0, 30) || null,
@@ -23237,10 +23477,10 @@ function registerPluginLicenseRoutes(app2, options) {
         lastSeenAt: now,
         updatedAt: now
       };
-      if (site) {
-        await db.update(pluginLicenseSites).set(values).where(eq13(pluginLicenseSites.id, site.id));
+      if (resolvedSite) {
+        await db.update(pluginLicenseSites).set(values).where(eq13(pluginLicenseSites.id, resolvedSite.id));
       } else {
-        await db.insert(pluginLicenseSites).values({ licenseId: license.id, installationId, ...values });
+        await db.insert(pluginLicenseSites).values({ licenseId: license.id, ...values });
       }
       const eventType = action === "activate" ? "activated" : action === "check-update" ? "update_check" : "heartbeat";
       await bumpEvent(project.id, eventType, license.id, installationId, {
@@ -23405,11 +23645,11 @@ var STARTER = {
   slug: "coursebridge-learnpresswoo-connector",
   templateKey: "learnpress-woocommerce",
   name: "CourseBridge LearnpressWOO Connector",
-  version: "2.4.0",
+  version: "2.4.1",
   author: "Taskdrip",
   shortDescription: "Link WooCommerce purchases to LearnPress courses and manage searchable, time-limited student access.",
   description: "CourseBridge LearnpressWOO Connector links WooCommerce products to LearnPress courses and automatically enrolls account-holding buyers after confirmed payment. Administrators can assign courses to WordPress users, search by name, username, or email, set or edit optional access expiry dates, review purchase and enrollment history, and cancel access.\n\nStudents can open purchased or assigned courses from WooCommerce My Account. Contacts & Campaigns provides a searchable directory of every WordPress account, grouped by recorded WooCommerce product purchases and LearnPress enrollments, with product, course, role, order, and spend filters.\n\nSend consent-based course marketing through Resend or WordPress email using the visual editor or HTML text editor, media-library images, links, personalization tags, unsubscribe links, a delivery test, and per-recipient send logs. Filter by course (including VIP Access or Inner Circle), select one or several opted-in contacts across pages, or select all contacts in that course. Large campaigns are delivered in provider-sized batches. Checkout opt-in is applied after successful payment, and administrators can record an opt-in for a purchaser.",
-  releaseNotes: "CourseBridge LearnpressWOO Connector 2.4.0 adds a free, license-free WordPress.org submission package. Marketing sends still include only users with recorded opt-in, and previous orders do not override an unsubscribe.",
+  releaseNotes: "CourseBridge LearnpressWOO Connector 2.4.1 preserves previously activated licenses during Taskdrip outages, respects lifetime licenses, and keeps expiring licenses bounded by their server expiry. Marketing sends still include only users with recorded opt-in.",
   seoTitle: "CourseBridge LearnpressWOO Connector for LearnPress",
   seoDescription: "Connect WooCommerce product purchases to LearnPress courses, enroll buyers and assigned students, and give students course start links from My Account.",
   seoKeywords: "CourseBridge LearnpressWOO Connector, LearnPress, WooCommerce course enrollment, LearnPress courses, WordPress LMS plugin, course customer management",
@@ -26251,6 +26491,9 @@ async function addPluginSlugs(products) {
     ...slugByProductId.has(product.id) ? { pluginSlug: slugByProductId.get(product.id) } : {}
   }));
 }
+function canManageShopOrders(user) {
+  return user?.userType === "admin" || user?.role === "admin" || user?.role === "store_manager";
+}
 async function getShopProductByPublicKey(key) {
   const productById = await storage.getShopProductById(key);
   if (productById) {
@@ -28254,9 +28497,15 @@ async function registerRoutes(app2, existingServer) {
     try {
       const post = await storage.getBlogPostBySlug(req.params.slug);
       if (!post) return res.status(404).json({ message: "Post not found" });
-      const { content, parentId } = req.body;
-      if (!content?.trim()) return res.status(400).json({ message: "Content required" });
-      const comment = await storage.addBlogComment(post.id, req.user.id, content.trim(), parentId);
+      const content = typeof req.body?.content === "string" ? req.body.content.trim() : "";
+      const parentId = typeof req.body?.parentId === "string" ? req.body.parentId : void 0;
+      if (!content) return res.status(400).json({ message: "Content required" });
+      if (content.length > 5e3) return res.status(400).json({ message: "Comments must be 5,000 characters or fewer" });
+      if (parentId) {
+        const parent = await db.select({ id: blogComments.id }).from(blogComments).where(and15(eq19(blogComments.id, parentId), eq19(blogComments.postId, post.id), eq19(blogComments.isApproved, true))).limit(1);
+        if (!parent.length) return res.status(400).json({ message: "Reply target is not part of this article" });
+      }
+      const comment = await storage.addBlogComment(post.id, req.user.id, content, parentId);
       res.status(201).json(comment);
     } catch (error) {
       res.status(500).json({ message: "Failed to add comment" });
@@ -29438,20 +29687,44 @@ async function registerRoutes(app2, existingServer) {
     try {
       const adminUser = await storage.getUser(req.user.id);
       if (!canManageContent(adminUser)) return res.status(403).json({ message: "Access denied" });
-      const { title, content, isPublished, category, featuredImage, excerpt, tags } = req.body;
-      const updated = await storage.updateBlogPost(req.params.id, {
-        title,
-        content,
-        category,
-        featuredImage,
-        excerpt,
-        tags: Array.isArray(tags) ? tags : tags ? [tags] : [],
-        isPublished: isPublished === true || isPublished === "true",
-        publishedAt: isPublished === true || isPublished === "true" ? /* @__PURE__ */ new Date() : null
-      });
+      const current = await storage.getBlogPostById(req.params.id);
+      if (!current) return res.status(404).json({ message: "Blog post not found" });
+      const body = req.body || {};
+      const updates = {};
+      for (const field of ["title", "content", "slug", "category", "featuredImage", "excerpt", "metaDescription", "seoKeywords"]) {
+        if (Object.prototype.hasOwnProperty.call(body, field)) {
+          const value = body[field];
+          if (value !== null && typeof value !== "string") return res.status(400).json({ message: `${field} must be text` });
+          updates[field] = value === null ? null : value.trim() || null;
+        }
+      }
+      if (Object.prototype.hasOwnProperty.call(body, "tags")) {
+        const tags = Array.isArray(body.tags) ? body.tags : typeof body.tags === "string" ? body.tags.split(",") : [];
+        updates.tags = tags.map((tag) => String(tag).trim()).filter(Boolean);
+      }
+      if (Object.prototype.hasOwnProperty.call(body, "readingTime")) {
+        const readingTime = Number(body.readingTime);
+        if (!Number.isInteger(readingTime) || readingTime < 1 || readingTime > 240) {
+          return res.status(400).json({ message: "Reading time must be a whole number from 1 to 240" });
+        }
+        updates.readingTime = readingTime;
+      }
+      if (Object.prototype.hasOwnProperty.call(body, "isPublished")) {
+        const isPublished = body.isPublished === true || body.isPublished === "true";
+        updates.isPublished = isPublished;
+        updates.publishedAt = isPublished ? current.publishedAt || /* @__PURE__ */ new Date() : null;
+      }
+      if (Object.prototype.hasOwnProperty.call(updates, "title") && !updates.title) return res.status(400).json({ message: "Title is required" });
+      if (Object.prototype.hasOwnProperty.call(updates, "content") && !updates.content) return res.status(400).json({ message: "Content is required" });
+      if (Object.prototype.hasOwnProperty.call(updates, "slug") && !updates.slug) return res.status(400).json({ message: "Slug is required" });
+      if (updates.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(updates.slug)) {
+        return res.status(400).json({ message: "Slug may contain lowercase letters, numbers, and hyphens" });
+      }
+      const updated = await storage.updateBlogPost(req.params.id, updates);
       res.json(updated);
     } catch (error) {
       console.error("Error updating blog post:", error);
+      if (error?.code === "23505") return res.status(409).json({ message: "That URL slug is already in use" });
       res.status(500).json({ message: "Failed to update blog post" });
     }
   });
@@ -30658,8 +30931,8 @@ async function registerRoutes(app2, existingServer) {
   app2.get("/api/admin/purchases", isAuthenticated, async (req, res) => {
     try {
       const user = req.user;
-      if (user.userType !== "admin" && user.role !== "admin") {
-        return res.status(403).json({ message: "Admin access required" });
+      if (!canManageShopOrders(user)) {
+        return res.status(403).json({ message: "Store manager access required" });
       }
       const purchases3 = await storage.getAllPurchases();
       res.json(purchases3);
@@ -34756,7 +35029,7 @@ Instructions:
   });
   app2.patch("/api/admin/purchases/:id/deliver", isAuthenticated, async (req, res) => {
     try {
-      if (req.user.userType !== "admin") return res.status(403).json({ message: "Forbidden" });
+      if (!canManageShopOrders(req.user)) return res.status(403).json({ message: "Forbidden" });
       const { downloadUrl, accessUrl, licenseKey, accessNotes, status, adminNotes } = req.body;
       const existing = await storage.getPurchaseById(req.params.id);
       if (!existing) return res.status(404).json({ message: "Purchase not found" });
@@ -34794,7 +35067,7 @@ Instructions:
   });
   app2.patch("/api/admin/purchases/:id/approve", isAuthenticated, async (req, res) => {
     try {
-      if (req.user.userType !== "admin") return res.status(403).json({ message: "Forbidden" });
+      if (!canManageShopOrders(req.user)) return res.status(403).json({ message: "Forbidden" });
       const updated = await storage.updatePurchase(req.params.id, {
         status: "paid",
         paidAt: /* @__PURE__ */ new Date()
@@ -34869,7 +35142,7 @@ Instructions:
   });
   app2.patch("/api/admin/purchases/:id/disapprove", isAuthenticated, async (req, res) => {
     try {
-      if (req.user.userType !== "admin") return res.status(403).json({ message: "Forbidden" });
+      if (!canManageShopOrders(req.user)) return res.status(403).json({ message: "Forbidden" });
       const updated = await storage.updatePurchase(req.params.id, { status: "cancelled" });
       const existing = await storage.getPurchaseById(req.params.id);
       if (existing) {
