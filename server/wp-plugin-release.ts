@@ -628,6 +628,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
 
     private static function key_option() { return self::$option_prefix . '_license_key'; }
     private static function state_transient() { return self::$option_prefix . '_license_state'; }
+    private static function state_option() { return self::$option_prefix . '_license_state'; }
     private static function update_transient() { return self::$option_prefix . '_update_data'; }
     private static function install_id() {
       $id = get_option( self::$option_prefix . '_install_id' );
@@ -666,25 +667,59 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       return $data;
     }
 
-    private static function cache_state( $state ) {
-      if ( is_array( $state ) ) {
-        set_transient( self::state_transient(), $state, 12 * HOUR_IN_SECONDS );
+    private static function cache_state( $state, $key = '' ) {
+      if ( ! is_array( $state ) || ! array_key_exists( 'valid', $state ) ) { return; }
+      $key = trim( (string) $key );
+      if ( ! $key ) { $key = (string) get_option( self::key_option(), '' ); }
+      if ( ! $key ) { return; }
+      $state['licenseKeyHash'] = hash( 'sha256', strtoupper( $key ) );
+      $state['lastVerifiedAt'] = time();
+      // Keep the last server decision across PHP requests and license-server
+      // outages. A cached paid license still stops at its server expiry date.
+      update_option( self::state_option(), $state, false );
+      set_transient( self::state_transient(), $state, 12 * HOUR_IN_SECONDS );
+    }
+
+    private static function cached_state() {
+      $key = (string) get_option( self::key_option(), '' );
+      if ( ! $key ) { return false; }
+      $key_hash = hash( 'sha256', strtoupper( trim( $key ) ) );
+      $state = get_option( self::state_option(), false );
+      if ( ! is_array( $state ) ) {
+        $state = get_transient( self::state_transient() );
+        // Migrate a still-live state transient saved by earlier CourseBridge
+        // releases so the update does not interrupt an already active site.
+        if ( is_array( $state ) && array_key_exists( 'valid', $state ) ) {
+          $state['licenseKeyHash'] = $key_hash;
+          $state['lastVerifiedAt'] = time();
+          update_option( self::state_option(), $state, false );
+        }
       }
+      if (
+        ! is_array( $state ) ||
+        empty( $state['licenseKeyHash'] ) ||
+        ! hash_equals( $key_hash, (string) $state['licenseKeyHash'] )
+      ) {
+        return false;
+      }
+      return $state;
     }
 
     public static function is_licensed() {
-      $state = get_transient( self::state_transient() );
-      return is_array( $state )
-        && ! empty( $state['valid'] )
-        && ! empty( $state['expiresAt'] )
-        && strtotime( $state['expiresAt'] ) > time();
+      $state = self::cached_state();
+      if ( ! is_array( $state ) || empty( $state['valid'] ) ) { return false; }
+      if ( empty( $state['expiresAt'] ) ) {
+        return isset( $state['cadence'] ) && $state['cadence'] === 'lifetime';
+      }
+      $expires_at = strtotime( (string) $state['expiresAt'] );
+      return $expires_at !== false && $expires_at > time();
     }
 
     public static function refresh() {
       $key = get_option( self::key_option(), '' );
       if ( ! $key ) { return false; }
       $state = self::request( 'verify', $key );
-      if ( is_array( $state ) ) { self::cache_state( $state ); }
+      if ( is_array( $state ) ) { self::cache_state( $state, $key ); }
       return is_array( $state ) && ! empty( $state['valid'] );
     }
 
@@ -694,7 +729,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       $key = isset( $_POST['taskdrip_license_key'] ) ? sanitize_text_field( wp_unslash( $_POST['taskdrip_license_key'] ) ) : '';
       update_option( self::key_option(), $key, false );
       $state = self::request( 'activate', $key );
-      if ( is_array( $state ) ) { self::cache_state( $state ); }
+      if ( is_array( $state ) ) { self::cache_state( $state, $key ); }
       wp_safe_redirect( add_query_arg( 'taskdrip_license', is_array( $state ) && ! empty( $state['valid'] ) ? 'active' : 'error', self::settings_url() ) );
       exit;
     }
@@ -704,6 +739,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       check_admin_referer( 'taskdrip_deactivate_license' );
       self::request( 'deactivate' );
       delete_transient( self::state_transient() );
+      delete_option( self::state_option() );
       delete_option( self::key_option() );
       wp_safe_redirect( add_query_arg( 'taskdrip_license', 'deactivated', self::settings_url() ) );
       exit;
@@ -751,7 +787,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
 
     public static function render_page() {
       if ( ! current_user_can( 'manage_options' ) ) { return; }
-      $state = get_transient( self::state_transient() );
+      $state = self::cached_state();
       $key = get_option( self::key_option(), '' );
       $active = self::is_licensed();
       $notice = isset( $_GET['taskdrip_license'] ) ? sanitize_key( wp_unslash( $_GET['taskdrip_license'] ) ) : '';
@@ -760,7 +796,9 @@ if ( ! class_exists( '${clientClass}', false ) ) {
       if ( $notice === 'error' ) { echo '<div class="notice notice-error"><p>' . esc_html__( 'The key could not be activated. Check the key, expiry, and activation limit.', 'taskdrip' ) . '</p></div>'; }
       if ( $notice === 'deactivated' ) { echo '<div class="notice notice-info"><p>' . esc_html__( 'This site has been deactivated.', 'taskdrip' ) . '</p></div>'; }
       echo '<p>' . ( $active
-        ? esc_html__( 'Premium access is active until ', 'taskdrip' ) . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $state['expiresAt'] ) ) ) . '.'
+        ? ( ! empty( $state['expiresAt'] )
+          ? esc_html__( 'Premium access is active until ', 'taskdrip' ) . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $state['expiresAt'] ) ) ) . '.'
+          : esc_html__( 'Your lifetime license is active.', 'taskdrip' ) )
         : esc_html__( ${phpSingleQuoted(standalonePaid
           ? "Enter a valid Taskdrip key to activate this plugin and enable its features and updates."
           : "Enter a valid Taskdrip key to unlock premium features and updates. Expired or missing keys keep the premium add-on locked.")}, 'taskdrip' ) ) . '</p>';
@@ -900,6 +938,7 @@ if ( ! class_exists( '${clientClass}', false ) ) {
     public static function on_deactivate() {
       self::request( 'deactivate' );
       delete_transient( self::state_transient() );
+      delete_option( self::state_option() );
       delete_transient( self::update_transient() );
       wp_clear_scheduled_hook( 'taskdrip_license_check_${project.slug.replace(/[^a-z0-9_]+/gi, "_")}' );
     }
